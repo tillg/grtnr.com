@@ -93,7 +93,7 @@ styles, `#sidebar-checkbox` for behavior. -->
   </nav>
 
   <div class="sidebar-item">
-      Last built 01.04.2026 15:38:26.
+      Last built 01.12.2026 19:49:07.
   </div>
 </div>
   <div class="wrap">
@@ -165,6 +165,7 @@ Français
 <li><a href="#gradle">Gradle</a></li>
 <li><a href="#node-and-npm">Node and&nbsp;npm</a></li>
 <li><a href="#python">Python</a></li>
+<li><a href="#uv-python-cli-tools">uv (Python <span class="caps">CLI</span>&nbsp;tools)</a></li>
 <li><a href="#markdown-linting">Markdown&nbsp;Linting</a></li>
 <li><a href="#ruby">Ruby</a></li>
 </ul>
@@ -258,6 +259,20 @@ pyenv<span class="w"> </span>shell<span class="w"> </span>&lt;version&gt;<span c
 pyenv<span class="w"> </span><span class="nb">local</span><span class="w"> </span>&lt;version&gt;<span class="w"> </span>--<span class="w"> </span>automatically<span class="w"> </span><span class="k">select</span><span class="w"> </span>whenever<span class="w"> </span>you<span class="w"> </span>are<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>current<span class="w"> </span>directory<span class="w"> </span><span class="o">(</span>or<span class="w"> </span>its<span class="w"> </span>subdirectories<span class="o">)</span>
 pyenv<span class="w"> </span>global<span class="w"> </span>&lt;version&gt;<span class="w"> </span>--<span class="w"> </span><span class="k">select</span><span class="w"> </span>globally<span class="w"> </span><span class="k">for</span><span class="w"> </span>your<span class="w"> </span>user<span class="w"> </span>account
 </code></pre></div>
+<h2 id="uv-python-cli-tools">uv (Python <span class="caps">CLI</span>&nbsp;tools)</h2>
+<p><a href="https://docs.astral.sh/uv/" rel="noopener noreferrer" target="_blank">uv</a> is a fast Python package manager written in Rust. I use it for one specific job: installing standalone Python command-line tools in their own isolated environments, without touching the Python that <a href="#python">pyenv</a> manages for my projects. So pyenv stays my per-project Python version manager, and uv is how I install global Python&nbsp;apps.</p>
+<p><strong>June 2026</strong>: Installed via Homebrew. uv itself is a single self-contained binary with no Python runtime of its own, so brew is the right&nbsp;channel:</p>
+<p><code>brew install uv</code></p>
+<p>uv does not bundle Python: when a tool needs an interpreter, uv either reuses one it finds or downloads a managed standalone Python automatically and caches it. That means a tool installed this way keeps working no matter what I later do with&nbsp;pyenv.</p>
+<p><strong>Mini-Cheatsheet</strong></p>
+<ul>
+<li><code>uv tool install &lt;package&gt;</code> installs a Python <span class="caps">CLI</span> tool in its own isolated environment (binaries land&nbsp;in <code>~/.local/bin</code>)</li>
+<li><code>uv tool list</code> lists installed tools and the commands they&nbsp;expose</li>
+<li><code>uv tool upgrade &lt;package&gt;</code> / <code>uv tool upgrade --all</code> upgrades&nbsp;them</li>
+<li><code>uv tool uninstall &lt;package&gt;</code> removes a&nbsp;tool</li>
+<li><code>uv tool install --python 3.12 &lt;package&gt;</code> pins the interpreter for that&nbsp;tool</li>
+</ul>
+<p>For example, I installed <a href="https://pypi.org/project/graphifyy/" rel="noopener noreferrer" target="_blank">graphify</a> (a knowledge-graph <span class="caps">CLI</span>)&nbsp;with <code>uv tool install graphifyy</code> — note the PyPI package&nbsp;is <code>graphifyy</code> (double y) while the command&nbsp;is <code>graphify</code>.</p>
 <h2 id="markdown-linting">Markdown&nbsp;Linting</h2>
 <p><code>brew install markdownlint-cli2</code></p>
 <h2 id="ruby">Ruby</h2>

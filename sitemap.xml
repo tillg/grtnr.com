@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://grtnr.com/claude-yt/</loc>
+<lastmod>2026-12-01</lastmod>
+<priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://grtnr.com/diskspacetracker/</loc>
 <lastmod>2026-02-27</lastmod>
 <priority>0.8</priority>
@@ -296,6 +301,10 @@
   </url>
   <url>
     <loc>https://grtnr.com/change-log/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://grtnr.com/claude-yt-privacy/</loc>
     <priority>1.0</priority>
   </url>
   <url>
