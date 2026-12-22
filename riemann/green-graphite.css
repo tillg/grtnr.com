@@ -1,0 +1,215 @@
+/* Green Graphite design system: tokens, base typography, layout and components.
+   Derived from the bear_design spec (Red Graphite) with a deep green accent.
+   Fonts (Google Fonts): Figtree 400/500/600, Nunito Sans 400/600/700, Roboto Mono 400. */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  /* color: surfaces */
+  --gg-bg: #FFFFFF;            /* page and editor background */
+  --gg-bg-2: #F3F5F7;          /* section bands, code, selected rows */
+  --gg-bg-3: #E4E5E6;          /* tags, pressed states, table header */
+  --gg-sidebar: #2E3235;       /* dark graphite sidebar, also in light mode */
+  --gg-sidebar-2: #474B4E;     /* selected sidebar row */
+  /* color: text */
+  --gg-heading: #2E3235;       /* headings, strong UI text */
+  --gg-text: #444444;          /* running text */
+  --gg-text-2: #6B6F73;        /* secondary text, captions, meta (5.1:1 on white) */
+  --gg-text-3: #9A9DA0;        /* placeholders, disabled, markdown markers (not for content) */
+  --gg-sidebar-text: #D1D1D1;
+  --gg-sidebar-text-2: #FFFFFF;
+  /* color: lines */
+  --gg-hairline: #D9D9D9;
+  --gg-hairline-strong: #B4B4B4;
+  /* color: the one accent */
+  --gg-accent: #2F6B4F;        /* links, primary buttons, bullets, focus, ribbons */
+  --gg-accent-hover: #255A41;
+  --gg-accent-soft: #E3EFE8;   /* tinted backgrounds, tip callouts */
+  --gg-on-accent: #FFFFFF;
+  --gg-selection: #D7E8DE;
+  /* color: status (only for feedback, never decoration) */
+  --gg-warning: #9A6700;  --gg-warning-soft: #FFF6DB;
+  --gg-danger: #B42318;   --gg-danger-soft: #FDECEA;
+
+  /* type */
+  --gg-font-heading: "Figtree", "Avenir Next", system-ui, sans-serif;
+  --gg-font-body: "Nunito Sans", system-ui, -apple-system, sans-serif;
+  --gg-font-mono: "Roboto Mono", ui-monospace, Menlo, monospace;
+  --gg-size-body: 16px;
+  --gg-size-small: 14px;
+  --gg-size-meta: 12px;
+  --gg-size-h4: 16px;          /* 1.125^0 */
+  --gg-size-h3: 20.25px;       /* 1.125^2 */
+  --gg-size-h2: 25.6px;        /* 1.125^4 */
+  --gg-size-h1: 32.4px;        /* 1.125^6 */
+  --gg-size-display: 41px;     /* 1.125^8 */
+  --gg-leading-body: 1.75;
+  --gg-leading-heading: 1.3;
+  --gg-weight-heading: 500;    /* headings are not bold */
+
+  /* space: 4px base */
+  --gg-space-1: 4px;  --gg-space-2: 8px;  --gg-space-3: 12px; --gg-space-4: 16px;
+  --gg-space-5: 24px; --gg-space-6: 32px; --gg-space-7: 48px; --gg-space-8: 64px;
+
+  /* shape */
+  --gg-radius-s: 4px;          /* tags, code, inputs, checkboxes */
+  --gg-radius-m: 6px;          /* buttons, callouts */
+  --gg-radius-pill: 999px;     /* hashtags */
+  --gg-line: 1px;
+
+  /* layout */
+  --gg-sidebar-w: 248px;
+  --gg-column: 720px;          /* reading column, 45 to 75 characters */
+  --gg-wide: 960px;            /* examples, tables, figures */
+  --gg-header-h: 52px;
+
+  /* motion */
+  --gg-ease: cubic-bezier(.2, .7, .2, 1);
+  --gg-fast: 120ms;
+  --gg-base: 220ms;
+
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --gg-bg: #1D1E1F; --gg-bg-2: #2E2F30; --gg-bg-3: #454647; --gg-sidebar: #161718; --gg-sidebar-2: #2E2F30;
+    --gg-heading: #ECEDED; --gg-text: #CFD0D0; --gg-text-2: #A2A3A4; --gg-text-3: #6E7072;
+    --gg-sidebar-text: #A5A6A6; --gg-sidebar-text-2: #ECEDED;
+    --gg-hairline: #3A3B3C; --gg-hairline-strong: #55575A;
+    --gg-accent: #7FC3A0; --gg-accent-hover: #9AD3B5; --gg-accent-soft: #1E3328; --gg-on-accent: #1D1E1F; --gg-selection: #2C4537;
+    --gg-warning: #E3B341; --gg-warning-soft: #33290F; --gg-danger: #F97066; --gg-danger-soft: #3A1D1A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --gg-bg: #1D1E1F; --gg-bg-2: #2E2F30; --gg-bg-3: #454647; --gg-sidebar: #161718; --gg-sidebar-2: #2E2F30;
+  --gg-heading: #ECEDED; --gg-text: #CFD0D0; --gg-text-2: #A2A3A4; --gg-text-3: #6E7072;
+  --gg-sidebar-text: #A5A6A6; --gg-sidebar-text-2: #ECEDED;
+  --gg-hairline: #3A3B3C; --gg-hairline-strong: #55575A;
+  --gg-accent: #7FC3A0; --gg-accent-hover: #9AD3B5; --gg-accent-soft: #1E3328; --gg-on-accent: #1D1E1F; --gg-selection: #2C4537;
+  --gg-warning: #E3B341; --gg-warning-soft: #33290F; --gg-danger: #F97066; --gg-danger-soft: #3A1D1A;
+  color-scheme: dark;
+}
+
+/* ---------- 2. Base ---------- */
+.gg, .gg * { box-sizing: border-box }
+body.gg { margin: 0; background: var(--gg-bg); color: var(--gg-text); font: 400 var(--gg-size-body)/var(--gg-leading-body) var(--gg-font-body); -webkit-font-smoothing: antialiased }
+.gg h1, .gg h2, .gg h3, .gg h4 { font-family: var(--gg-font-heading); font-weight: var(--gg-weight-heading); color: var(--gg-heading); line-height: var(--gg-leading-heading); text-wrap: balance; margin: 0 }
+.gg h1 { font-size: var(--gg-size-h1); padding: .8em 0 .33em }
+.gg h2 { font-size: var(--gg-size-h2); padding: .66em 0 .27em }
+.gg h3 { font-size: var(--gg-size-h3); padding: .53em 0 .27em }
+.gg h4 { font-size: var(--gg-size-h4); padding: .4em 0 .27em; font-weight: 600 }
+.gg .gg-display { font: var(--gg-weight-heading) var(--gg-size-display)/1.15 var(--gg-font-heading); color: var(--gg-heading); letter-spacing: -0.01em; margin: 0 }
+.gg p { margin: 0 0 1em; max-width: var(--gg-column) }
+.gg small, .gg .gg-meta { font-size: var(--gg-size-meta); color: var(--gg-text-2) }
+.gg .gg-lead { font-size: 18px; color: var(--gg-text-2); max-width: var(--gg-column) }
+.gg a { color: var(--gg-accent); text-decoration: none }
+.gg a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+.gg strong, .gg b { font-weight: 700; color: var(--gg-heading) }
+.gg ul, .gg ol { padding-left: 2.13em; margin: 0 0 1em }
+.gg li::marker { color: var(--gg-accent) }
+.gg blockquote { margin: 0 0 1em; padding-left: 2.13em; position: relative; color: var(--gg-text-2) }
+.gg blockquote::before { content: ""; position: absolute; left: 1em; top: .2em; bottom: .2em; width: .13em; border-radius: 1em; background: var(--gg-accent) }
+.gg code, .gg kbd { font: .9em var(--gg-font-mono); background: var(--gg-bg-2); padding: .15em .35em; border-radius: var(--gg-radius-s) }
+.gg pre { font: 13px/1.6 var(--gg-font-mono); background: var(--gg-bg-2); border-radius: var(--gg-radius-s); padding: var(--gg-space-3) var(--gg-space-4); overflow-x: auto; margin: 0 0 1em; color: var(--gg-text) }
+.gg pre code { background: none; padding: 0; font-size: inherit }
+.gg hr { border: 0; height: var(--gg-line); background: var(--gg-hairline); margin: var(--gg-space-6) 0 }
+.gg ::selection { background: var(--gg-selection) }
+.gg :focus-visible { outline: 2px solid var(--gg-accent); outline-offset: 2px; border-radius: 2px }
+.gg { caret-color: var(--gg-accent) }
+
+/* ---------- 3. Layout ---------- */
+.gg-page { display: grid; grid-template-columns: var(--gg-sidebar-w) minmax(0, 1fr); min-height: 100vh }
+.gg-sidebar { background: var(--gg-sidebar); color: var(--gg-sidebar-text); padding: var(--gg-space-4) var(--gg-space-2); position: sticky; top: 0; height: 100vh; overflow-y: auto }
+.gg-main { min-width: 0; padding-block: var(--gg-space-6) var(--gg-space-8); padding-left: max(var(--gg-space-6), env(safe-area-inset-left, 0px)); padding-right: max(var(--gg-space-6), env(safe-area-inset-right, 0px)) }
+.gg-column { max-width: var(--gg-wide); margin: 0 auto }
+.gg-band { background: var(--gg-bg-2); padding: var(--gg-space-5); border-radius: 0 }   /* separates by background, not by a box */
+@media (max-width: 860px) {
+  .gg-page { grid-template-columns: minmax(0, 1fr) }
+  .gg-sidebar { position: static; height: auto }
+  .gg-main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+}
+
+/* sidebar rows (Bear style) */
+.gg-side-label { font: 600 11px var(--gg-font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--gg-text-3); padding: var(--gg-space-4) var(--gg-space-3) var(--gg-space-1) }
+.gg-nav-item { display: flex; align-items: center; gap: var(--gg-space-3); height: 32px; padding: 0 var(--gg-space-3); border-radius: var(--gg-radius-m); color: var(--gg-sidebar-text); font: 400 14px var(--gg-font-heading); text-decoration: none }
+.gg .gg-nav-item { color: var(--gg-sidebar-text) }
+.gg .gg-nav-item:hover { background: rgba(255,255,255,.06); text-decoration: none }
+.gg .gg-nav-item[aria-current] { background: var(--gg-sidebar-2); color: var(--gg-sidebar-text-2) }
+.gg-nav-item .gg-count { margin-left: auto; font-size: 11px; opacity: .6 }
+
+/* ---------- 4. Components ---------- */
+/* buttons */
+.gg-btn { display: inline-flex; align-items: center; gap: var(--gg-space-2); height: 36px; padding: 0 var(--gg-space-4); border-radius: var(--gg-radius-m); border: var(--gg-line) solid transparent; font: 600 14px var(--gg-font-body); cursor: pointer; text-decoration: none; transition: background var(--gg-fast) var(--gg-ease), border-color var(--gg-fast) var(--gg-ease) }
+.gg .gg-btn:hover { text-decoration: none }
+.gg-btn--primary { background: var(--gg-accent); color: var(--gg-on-accent) }
+.gg .gg-btn--primary { color: var(--gg-on-accent) }
+.gg-btn--primary:hover { background: var(--gg-accent-hover) }
+.gg-btn--secondary { background: var(--gg-bg); color: var(--gg-heading); border-color: var(--gg-hairline-strong) }
+.gg .gg-btn--secondary { color: var(--gg-heading) }
+.gg-btn--secondary:hover { background: var(--gg-bg-2) }
+.gg-btn--ghost { background: transparent; color: var(--gg-accent) }
+.gg-btn--ghost:hover { background: var(--gg-accent-soft) }
+.gg-btn--small { height: 28px; padding: 0 var(--gg-space-3); font-size: 13px }
+.gg-btn:disabled, .gg-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed }
+
+/* form fields */
+.gg-field { display: grid; gap: var(--gg-space-1); max-width: 420px }
+.gg-field label { font: 600 14px var(--gg-font-body); color: var(--gg-heading) }
+.gg-input { height: 36px; padding: 0 var(--gg-space-3); border: var(--gg-line) solid var(--gg-hairline-strong); border-radius: var(--gg-radius-s); background: var(--gg-bg); color: var(--gg-text); font: 400 15px var(--gg-font-body); width: 100% }
+textarea.gg-input { height: auto; min-height: 96px; padding: var(--gg-space-2) var(--gg-space-3); line-height: 1.6 }
+.gg-input::placeholder { color: var(--gg-text-3) }
+.gg-input:focus { outline: none; border-color: var(--gg-accent); box-shadow: 0 0 0 3px var(--gg-accent-soft) }
+.gg-help { font-size: 13px; color: var(--gg-text-2) }
+.gg-field--error .gg-input { border-color: var(--gg-danger) }
+.gg-field--error .gg-help { color: var(--gg-danger) }
+
+/* checkbox (16px rounded square) */
+.gg-check { display: inline-flex; align-items: center; gap: var(--gg-space-2); cursor: pointer }
+.gg-check input { appearance: none; width: 16px; height: 16px; margin: 0; border: 1.5px solid var(--gg-hairline-strong); border-radius: 3px; display: grid; place-content: center; background: var(--gg-bg) }
+.gg-check input::after { content: ""; width: 9px; height: 5px; border: 2px solid var(--gg-on-accent); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); opacity: 0 }
+.gg-check input:checked { background: var(--gg-accent); border-color: var(--gg-accent) }
+.gg-check input:checked::after { opacity: 1 }
+.gg-check input:checked + span { color: var(--gg-text-2); text-decoration: line-through; text-decoration-color: var(--gg-text-3) }
+
+/* tags */
+.gg-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--gg-space-2); border-radius: var(--gg-radius-pill); background: var(--gg-bg-3); color: var(--gg-text); font: 400 13px var(--gg-font-body) }
+.gg-tag::before { content: "#"; color: var(--gg-text-2); margin-right: 1px }
+.gg-tag--accent { background: var(--gg-accent-soft); color: var(--gg-accent) }
+.gg-tag--accent::before { color: var(--gg-accent) }
+
+/* callouts */
+.gg-callout { border: var(--gg-line) solid var(--gg-hairline); border-left: 3px solid var(--gg-text-2); border-radius: var(--gg-radius-m); padding: var(--gg-space-3) var(--gg-space-4); background: var(--gg-bg-2); margin: 0 0 1em; max-width: var(--gg-column) }
+.gg-callout > :last-child { margin-bottom: 0 }
+.gg-callout strong { display: block; font: 600 14px var(--gg-font-body); margin-bottom: 2px }
+.gg-callout--tip { border-color: color-mix(in srgb, var(--gg-accent) 35%, transparent); border-left-color: var(--gg-accent); background: var(--gg-accent-soft) }
+.gg-callout--tip strong { color: var(--gg-accent) }
+.gg-callout--warning { border-color: color-mix(in srgb, var(--gg-warning) 35%, transparent); border-left-color: var(--gg-warning); background: var(--gg-warning-soft) }
+.gg-callout--warning strong { color: var(--gg-warning) }
+.gg-callout--danger { border-color: color-mix(in srgb, var(--gg-danger) 35%, transparent); border-left-color: var(--gg-danger); background: var(--gg-danger-soft) }
+.gg-callout--danger strong { color: var(--gg-danger) }
+
+/* table: hairlines, header and odd rows on bg-2, vertical lines only */
+.gg-table-wrap { overflow-x: auto; max-width: 100% }
+.gg-table { border-collapse: separate; border-spacing: 0; border: var(--gg-line) solid var(--gg-hairline); border-radius: 5px; overflow: hidden; font-size: 14px; min-width: 100% }
+.gg-table th, .gg-table td { padding: .45em .75em; text-align: left; vertical-align: top; min-width: 5em }
+.gg-table th + th, .gg-table td + td { border-left: var(--gg-line) solid var(--gg-hairline) }
+.gg-table th { background: var(--gg-bg-3); font-weight: 600; color: var(--gg-heading) }
+.gg-table tbody tr:nth-child(even) td { background: var(--gg-bg-2) }
+.gg-table td.num, .gg-table th.num { text-align: right; font-variant-numeric: tabular-nums }
+
+/* list rows with selection ribbon (note list) */
+.gg-rows { border-top: var(--gg-line) solid var(--gg-hairline) }
+.gg-row { display: grid; gap: 2px; padding: var(--gg-space-3) var(--gg-space-4); border-bottom: var(--gg-line) solid var(--gg-hairline); position: relative; cursor: pointer }
+.gg-row b { font: 500 15px var(--gg-font-heading); color: var(--gg-heading) }
+.gg-row span { font-size: 13px; color: var(--gg-text-2) }
+.gg-row[aria-selected="true"] { background: var(--gg-bg-2) }
+.gg-row[aria-selected="true"]::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gg-accent) }
+
+/* toolbar strip (52px, no global top bar) */
+.gg-toolbar { height: var(--gg-header-h); display: flex; align-items: center; gap: var(--gg-space-2); padding: 0 var(--gg-space-4); border-bottom: var(--gg-line) solid var(--gg-hairline); font: 400 16px var(--gg-font-heading); color: var(--gg-heading) }
+.gg-toolbar .gg-spacer { flex: 1 }
+.gg-icon-btn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--gg-radius-m); color: var(--gg-text-2); background: none; border: 0; cursor: pointer }
+.gg-icon-btn:hover { background: var(--gg-bg-2); color: var(--gg-heading) }
+.gg-icon-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round }
+
+@media (prefers-reduced-motion: reduce) { .gg * { transition: none !important; animation: none !important } }

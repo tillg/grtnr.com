@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Riemann-Vermutung, erklärt</title>
+<meta name="claude:search" content="Eine deutsche Erklärseite zur Zeta-Funktion und zur Riemann-Vermutung für Menschen ohne Mathematikstudium. Mit Reglern, Zeichnungen und einem drehbaren Zeta-Gebirge, durch das der Bär Bruno wandert. Stil: ruhig, Graustufen mit einem grünen Akzent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&family=Roboto+Mono&display=swap">
+<link rel="stylesheet" href="green-graphite.css">
+<style>
+html { scroll-behavior: smooth; scroll-padding-top: 12px }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+.gg-main section { padding-top: var(--gg-space-6) }
+.gg-main section + section { border-top: 1px solid var(--gg-hairline); margin-top: var(--gg-space-7) }
+.gg-column { max-width: 960px; min-width: 0 }
+.plot { margin: var(--gg-space-5) 0; min-width: 0 }
+.formel { font: 500 clamp(17px, 4.6vw, 22px)/1.7 var(--gg-font-heading); color: var(--gg-heading); margin: var(--gg-space-4) 0 var(--gg-space-5) }
+.formel sup { font-size: .65em }
+math { font-family: inherit }
+mfrac { padding: 0 .1em }
+.nw { white-space: nowrap }
+.formel { line-height: 2.4 !important }
+.teile { display: flex; align-items: flex-start; gap: .3em; line-height: 1.4 !important; padding-bottom: 46px }
+.teile > .plus { padding: 0 1.3em }
+.teil { position: relative; display: block; min-width: .7em; text-align: center }
+.teil small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font: 400 14px/1.3 var(--gg-font-body); color: var(--gg-text-2); white-space: nowrap }
+.brand { display: block; padding: 4px 12px 8px; color: var(--gg-sidebar-text-2); font: 500 16px var(--gg-font-heading) }
+.quellen { font-size: 14px }
+@media (max-width: 860px) {
+  .gg-sidebar nav { display: flex; overflow-x: auto; gap: 2px }
+  .gg-sidebar .gg-nav-item { flex: none }
+  .gg-sidebar .gg-nav-item { height: 40px }
+  .brand { display: none }
+}
+.bruno-klein { position: relative; box-sizing: border-box; width: min(100%, 380px); margin: 0 0 24px; padding: 4px 4px 28px; }
+.bruno-klein .ls-foot, .bruno-klein .ls-label { display: none; }
+.bruno-klein .ls-canvas { pointer-events: none; }
+.bruno-auf { position: absolute; inset: 0; width: 100%; padding: 0 0 4px; border: 1px solid var(--gg-hairline-strong); border-radius: var(--gg-radius-m, 6px); background: transparent; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; font: 600 14px var(--gg-font-body); color: var(--gg-heading); }
+.bruno-auf:hover, .bruno-auf:focus-visible { border-color: var(--gg-accent); }
+.bruno-dialog { box-sizing: border-box; width: min(96vw, 1200px); max-width: none; max-height: 96vh; padding: 16px 24px 24px; overflow: auto; border: 1px solid var(--gg-hairline-strong); border-radius: var(--gg-radius-m, 6px); background: var(--gg-bg); color: var(--gg-text); }
+.bruno-dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.bruno-zu { display: block; margin: 0 0 8px auto; }
+.wahl { color: var(--gg-accent); font-weight: 700 }
+.wachstum { border-collapse: collapse; margin: 0 0 var(--gg-space-4); font-variant-numeric: tabular-nums }
+.wachstum th, .wachstum td { padding: 8px 24px 8px 0; text-align: left; border-bottom: 1px solid var(--gg-hairline) }
+.wachstum th { color: var(--gg-heading); font-weight: 600 }
+.chronik th, .chronik td { vertical-align: top; padding-right: 16px }
+.chronik td { padding-right: 0 }
+</style>
+</head>
+<body class="gg">
+<div class="gg-page">
+<aside class="gg-sidebar">
+  <span class="brand">Riemann-Vermutung</span>
+  <nav aria-label="Abschnitte">
+    <a class="gg-nav-item" href="#start">Start</a>
+    <a class="gg-nav-item" href="#reell">1. Die Summe</a>
+    <a class="gg-nav-item" href="#komplex">2. Pfeile</a>
+    <a class="gg-nav-item" href="#gebirge">3. Gebirge</a>
+    <a class="gg-nav-item" href="#luecke">4. Die Kante</a>
+    <a class="gg-nav-item" href="#richtungen">5. Richtungen</a>
+    <a class="gg-nav-item" href="#eindeutig">6. Nur eine</a>
+    <a class="gg-nav-item" href="#ausblick">7. Die Vermutung</a>
+    <a class="gg-nav-item" href="#primzahlen">8. Primzahlen</a>
+    <a class="gg-nav-item" href="#geschichte">9. Geschichte</a>
+  </nav>
+</aside>
+<main class="gg-main">
+<div class="gg-column">
+
+<section id="start">
+  <h1 class="gg-display">Die Riemann-Vermutung</h1>
+  <p class="gg-lead">167 Jahre lang war sie offen. Im November 2026 kam ein computergeprüfter Beweis. Hier wanderst du Schritt für Schritt zu der Frage, um die es dabei geht.</p>
+  <div class="plot" id="land-hero"></div>
+  <p>Das ist das Gebirge der Zeta-Funktion. Bruno läuft auf der Linie, um die sich die ganze Vermutung dreht. Wie diese Landschaft entsteht, siehst du jetzt.</p>
+</section>
+
+<section id="reell">
+  <h2>1. Eine Summe, die nicht aufhört</h2>
+  <p>Die Riemann-Vermutung ist eine Aussage über die <strong>Nullstellen der Zeta-Funktion</strong>, also darüber, an welchen Stellen diese Funktion den Wert null hat. Deshalb schauen wir uns zuerst die Zeta-Funktion an.</p>
+  <p>Nimm eine Zahl und nenne sie s. Die Zeta-Funktion macht daraus eine unendlich lange Summe:</p>
+  <div class="formel">ζ(s) = 1 + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mi>s</mi></msup></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>3</mn><mi>s</mi></msup></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>4</mn><mi>s</mi></msup></mrow></mfrac></math> + …</div>
+  <p>Das Zeichen ζ ist ein griechischer Buchstabe und heißt Zeta.</p>
+  <p>Setze s = 2 ein:</p>
+  <div class="formel">ζ(2) = 1 + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mn>2</mn></msup></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>3</mn><mn>2</mn></msup></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>4</mn><mn>2</mn></msup></mrow></mfrac></math> + …<br>
+  <span style="visibility:hidden">ζ(2) </span>= 1 + 0,25 + 0,111 + 0,063 + …</div>
+  <p>Stell dir jede Zahl als Pfeil vor, so lang wie die Zahl. Hängst du die Pfeile aneinander, siehst du, wo die Summe ankommt:</p>
+  <div class="plot" id="fig-summe1"></div>
+  <p>Die Zahlen, die dazukommen, werden <strong>sehr schnell kleiner</strong>. Die zehnte ist nur noch 0,01. Die hundertste ist 0,0001.</p>
+  <p>Sie werden so schnell kleiner, dass die Summe endlich bleibt, obwohl sie nie aufhört.</p>
+  <div class="plot" id="fig-terms"></div>
+  <p>Das Bild zeigt, wie die Summe wächst. Am Anfang macht sie große Sprünge. Dann werden die Schritte immer kleiner. Die Punkte schmiegen sich von unten an die grüne Linie und kommen nie darüber. Die Zahl, an die sich die Summe so herantastet, nennt man ihren <strong>Grenzwert</strong>. Hier ist er 1,6449…, das ist genau <math displaystyle="true"><mfrac><mrow><msup><mi>π</mi><mn>2</mn></msup></mrow><mrow><mn>6</mn></mrow></mfrac></math>.</p>
+  <p>Wichtig ist, dass die Zahlen <strong>schnell</strong> kleiner werden. Setzt du s = 1 ein, bekommst du:</p>
+  <div class="formel">ζ(1) = 1 + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>6</mn></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>7</mn></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac></math> + …<br>
+  <span style="visibility:hidden">ζ(1) </span>= 1 + 0,5 + 0,333 + 0,25 + 0,2 + 0,167 + 0,143 + 0,125 + …</div>
+  <p>Auch hier werden die Zahlen kleiner, aber zu langsam. Diese Summe wächst ohne Ende und wird größer als jede Zahl, die du nennen kannst. Du kannst sie dir also als unendlich groß vorstellen. Unendlich ist aber keine Zahl. Deshalb sagen Mathematiker: ζ(1) hat keinen Wert.</p>
+  <p>Überhaupt liefert die Summe nur für s größer als 1 einen Wert. Hier kannst du s selbst verändern:</p>
+  <div class="plot" id="fig-real"></div>
+  <p>Bisher haben wir für s nur ganz gewöhnliche Zahlen eingesetzt, die <strong>reellen Zahlen</strong>. Vielleicht erinnerst du dich: In der Mathematik schreibt man dafür ein großes ℝ 🙂 Auch das Ergebnis war immer eine solche Zahl. Wir haben die Zeta-Funktion also von ℝ nach ℝ betrachtet, genauer: für alle reellen Zahlen größer als 1.</p>
+  <p>Mathematisch schreibt man das so:</p>
+  <div class="formel">ζ : ℝ → ℝ <span class="nw">&nbsp;(für s &gt; 1)</span></div>
+</section>
+
+<section id="komplex">
+  <h2>2. Aus Zahlen werden Pfeile</h2>
+  <p>Jetzt darf s eine <strong>komplexe Zahl</strong> sein. Vielleicht weißt du noch aus der Schule: Eine komplexe Zahl besteht aus einem <strong>Realteil</strong> und einem <strong>Imaginärteil</strong>.</p>
+  <div class="formel teile" aria-label="s gleich r plus t mal i. r ist der Realteil, t der Imaginärteil.">
+    <span>s =</span>
+    <span class="teil"><span>r</span><small aria-hidden="true">↑<br>Realteil</small></span>
+    <span class="plus">+</span>
+    <span class="teil"><span>t</span><small aria-hidden="true">↑<br>Imaginärteil</small></span>
+    <span>· i</span>
+  </div>
+  <p>Realteil und Imaginärteil kannst du benutzen wie x und y bei einem Graphen aus der Schule. So bekommt jede komplexe Zahl ihren Punkt in einer Ebene. Du kannst sie dir als <strong>Punkt</strong> vorstellen oder als <strong>Pfeil</strong>, der vom Nullpunkt zu diesem Punkt zeigt. Beides meint dieselbe Zahl. Zum Beispiel s = 2 + 3i:</p>
+  <div class="plot" id="fig-ebene"></div>
+  <p>Auch jeder Summand wird dann zu einem Pfeil in dieser Ebene. Summieren heißt jetzt: Pfeil an Pfeil hängen.</p>
+  <p>In Kapitel 1 hast du gesehen: Bei ζ(2), also bei einer rein reellen Zahl, bleibt die Summe auf der reellen Achse. Und was passiert bei einer echt komplexen Zahl? Nehmen wir unser Beispiel s = 2 + 3i:</p>
+  <div class="formel">ζ(2 + 3i) = 1 + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>2</mn><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mi>i</mi></mrow></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>3</mn><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mi>i</mi></mrow></msup></mfrac></math> + …</div>
+  <p>Wir haben dieses Beispiel bewusst so gewählt, dass die Pfeile genauso lang sind wie bei ζ(2): 1, dann 0,25, dann 0,111. (Warum das so ist, wäre eine eigene Erklärung.) Neu ist, dass sie jetzt in verschiedene Richtungen zeigen. Die Kette verlässt die reelle Achse und windet sich. Trotzdem kommt sie an einem Punkt an:</p>
+  <div class="plot" id="fig-summek"></div>
+  <p>Dieser Punkt ist der Wert: ζ(2 + 3i) ≈ 0,798 − 0,114i. Aus einer komplexen Zahl ist wieder eine komplexe Zahl geworden.</p>
+  <p>Hier kannst du andere Werte für s ausprobieren. Ist der Realteil größer als 1, kommt die Kette immer an einem Punkt an.</p>
+  <div class="plot" id="fig-spiral"></div>
+</section>
+
+<section id="gebirge">
+  <h2>3. Das Gebirge</h2>
+  <p>Wie stellen wir jetzt eine Funktion dar, die von den komplexen Zahlen in die komplexen Zahlen geht? Die Eingabe ist eine komplexe Zahl, hat also einen Realteil und einen Imaginärteil. Die Ausgabe auch.</p>
+  <div class="formel">ζ : ℂ → ℂ</div>
+  <p>Zusammen wären das vier Richtungen, und so viele können wir nicht zeichnen. Deshalb schauen wir von der Ausgabe nur auf ihren Realteil. Er wird zur <strong>Höhe</strong> über der Ebene der Eingaben.</p>
+  <p>Im Bild ist <strong>s</strong> die Eingabe. Jeder Punkt am Boden ist ein s, mit seinem Realteil und seinem Imaginärteil. Die Höhe darüber ist der Realteil von ζ(s).</p>
+  <p>Die dicke dunkle Linie ist die Kurve aus Abschnitt 1. Dort ist der Imaginärteil null, s ist also eine reelle Zahl. Sie beginnt an der Spitze bei s = 1.</p>
+  <p><strong>Du kannst das Gebirge drehen:</strong> Klicke hinein, halte die Maustaste gedrückt und ziehe.</p>
+  <div class="plot" id="land-serie"></div>
+  <p>Im Bild ist der Boden links leer. Warum? Sobald der Realteil von s <strong>1 oder kleiner</strong> ist, bekommt man aus der Summe keine Zahl mehr:</p>
+  <ul>
+    <li>Ist s reell, zum Beispiel 1 oder 0,5, wächst die Summe über alle Grenzen. Sie wird unendlich groß.</li>
+    <li>Ist s komplex, kommt die Pfeilkette nie an einem Punkt an. Sie dreht immer weiter ihre Kreise, oft sogar immer größere.</li>
+  </ul>
+  <p>In beiden Fällen gibt es kein Ergebnis, und deshalb gibt es dort auch keine Höhe.</p>
+</section>
+
+<section id="luecke">
+  <h2>4. An der Kante</h2>
+  <p>Das Gelände hört an einer geraden Kante auf. Rechts davon liegt eine weiche Hügellandschaft ohne Knicke und Sprünge. Links davon ist nichts, denn dort liefert die Summe keinen Wert.</p>
+  <p>Können wir die Landschaft nach links weitermalen, sodass sie überall schön weich bleibt, ohne Knicke und Sprünge? Der mathematische Begriff für „weich“ oder „glatt“ ist <strong>differenzierbar</strong>: Egal wie weit man hineinzoomt, es gibt nie Sprünge oder Knicke. Schauen wir zum Vergleich auf eine einfache Kurve mit x und y, wie du sie aus der Schule kennst. Die kann man auf sehr viele, sogar unendlich viele Arten weich fortsetzen. Keine davon ist „die richtige“. Die Kurve unten ist nicht Zeta, sie zeigt nur das Prinzip.</p>
+  <div class="plot" id="fig-fortsetzung"></div>
+</section>
+
+<section id="richtungen">
+  <h2>5. Aus jeder Richtung</h2>
+  <p><strong>Differenzierbar</strong> heißt: Egal wie weit du hineinzoomst, es gibt nie Sprünge oder Knicke. Die Kurve sieht aus der Nähe immer mehr wie eine gerade Linie aus. Auf einer Linie kannst du dich einem Punkt nur von links oder von rechts nähern. Beide Seiten müssen dieselbe Steigung ergeben. Mehr wird nicht verlangt.</p>
+  <p>Und bei komplexen Zahlen? Da ist die Eingabe ein Punkt in einer Ebene und die Ausgabe auch. Zeichne in Gedanken ein winziges F in die Ebene der Eingaben. Setze jeden Punkt davon in die Funktion ein und zeichne die Ergebnisse. So entsteht ein neues Bild. Was ist aus dem F geworden?</p>
+  <p><strong>Komplex differenzierbar</strong> heißt: Es ist immer noch dasselbe F. Es darf gedreht sein, und es darf größer oder kleiner sein. Aber es darf nicht verzerrt und nicht gespiegelt sein.</p>
+  <div class="plot" id="fig-richtungen"></div>
+  <p>Das F hat Striche nach rechts und nach oben. Damit es seine Form behält, müssen alle Striche gleich stark wachsen und sich gleich weit drehen, egal in welche Richtung sie zeigen. Je winziger das F, desto genauer muss das stimmen.</p>
+  <p>Diese Forderung ist enorm streng. Das Spiegeln sieht völlig harmlos und glatt aus und fällt trotzdem durch. Zeta besteht die Prüfung überall, wo es bisher definiert ist, also überall dort, wo die Summe einen endlichen Wert hat.</p>
+</section>
+
+<section id="eindeutig">
+  <h2>6. Es gibt nur eine Fortsetzung</h2>
+  <p>Die Strenge hat eine erstaunliche Folge: Kennst du eine komplex differenzierbare Funktion nur auf einem kleinen Fleck, dann liegt sie überall fest. Auf der ganzen Ebene gibt es höchstens eine Möglichkeit, sie fortzusetzen. Mathematiker nennen das den <strong>Identitätssatz</strong>.</p>
+  <p>Genau das brauchen wir für Zeta. Rechts von 1 kennen wir die Werte, dort liefert sie die Summe. Schon ein kleiner Fleck davon reicht, und der ganze Rest ist festgelegt.</p>
+  <div class="plot" id="fig-kreise"></div>
+  <p>Dass es höchstens eine Fortsetzung gibt, folgt aus der Strenge. Dass es überhaupt eine gibt, hat Bernhard Riemann 1859 gezeigt. Sie gilt für das ganze Gebirge, nur bei s = 1 bleibt ein Loch. Dort wird die Funktion unendlich groß.</p>
+  <p>Wie erstaunlich das ist, siehst du bei s = −1. Setzen wir −1 einmal in die alte Summe ein, obwohl sie dort eigentlich nicht gilt:</p>
+  <div class="formel">ζ(−1) = 1 + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>2</mn><mrow><mo>−</mo><mn>1</mn></mrow></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>3</mn><mrow><mo>−</mo><mn>1</mn></mrow></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>4</mn><mrow><mo>−</mo><mn>1</mn></mrow></msup></mfrac></math> + …<br>
+  <span style="visibility:hidden">ζ(−1) </span>= 1 + 2 + 3 + 4 + …</div>
+  <p>Das sind einfach alle natürlichen Zahlen zusammengezählt. Diese Summe wird unendlich groß, sie hat also keinen Wert. Die Fortsetzung hat an derselben Stelle aber einen. Ab jetzt meint ζ immer diese Fortsetzung, und dann gilt:</p>
+  <div class="formel">ζ(−1) = <span class="nw">−<math displaystyle="true"><mfrac><mn>1</mn><mn>12</mn></mfrac></math></span></div>
+  <p>Deshalb liest man manchmal den verblüffenden Satz „1 + 2 + 3 + 4 + … = <span class="nw">−<math displaystyle="true"><mfrac><mn>1</mn><mn>12</mn></mfrac></math></span>“. Wörtlich genommen ist er falsch: Wer lauter positive Zahlen addiert, landet nie bei einer negativen. Gemeint ist: Setzt man Zeta auf die einzig mögliche Weise fort, dann steht dort, wo die Summe 1 + 2 + 3 + 4 + … stehen würde, der Wert <span class="nw">−<math displaystyle="true"><mfrac><mn>1</mn><mn>12</mn></mfrac></math></span>.</p>
+  <p>So sieht das ganze Gebirge mit der Fortsetzung aus:</p>
+  <div class="plot" id="land-voll"></div>
+</section>
+
+<section id="ausblick">
+  <h2>7. Die Vermutung</h2>
+  <p>Wo wird ζ genau null? Das sieht man am besten, wenn die Höhe des Gebirges der Betrag von ζ(s) ist, also der Abstand des Ergebnisses von der Null. Wo dieses Gebirge den Boden berührt, liegt eine Nullstelle. Die grünen Punkte zeigen solche Stellen:</p>
+  <div class="plot" id="land-null"></div>
+  <p>Einige sind leicht zu finden. Sie liegen links auf der reellen Achse: −2, −4, −6 und so weiter. Dort verläuft ein sehr flaches Tal. Es berührt den Boden nur genau an diesen Punkten.</p>
+  <p>Die spannenden Nullstellen liegen woanders, in dem Streifen zwischen Realteil 0 und 1.</p>
+  <p>Riemann vermutete: <strong>Sie liegen alle genau in der Mitte, beim Realteil <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</strong> Das ist die grüne Linie, auf der Bruno ganz oben auf dieser Seite wandert:</p>
+  <div class="bruno-klein" id="bruno-klein"><div id="land-bruno"></div><button class="bruno-auf" type="button">Zum Vergrößern anklicken</button></div>
+  <dialog class="bruno-dialog" id="bruno-dialog" aria-label="Bruno auf der kritischen Linie"><button class="gg-btn gg-btn--small gg-btn--secondary bruno-zu" type="button">Schließen</button></dialog>
+  <p>Es gibt unendlich viele solche Nullstellen. Computer haben Billionen nachgerechnet, und alle lagen auf der Linie. Ein Beweis muss aber jede einzelne erfassen.</p>
+  <p>Stell dir vor, wir schneiden das Gebirge aus dem ersten Bild dieses Kapitels genau entlang der grünen Linie durch und schauen von der Seite auf die Schnittkante. Auf der ganzen Linie hat s denselben Realteil, nämlich ½. Nur der Imaginärteil t ändert sich. Jeder Punkt der Linie hat also die Form <span class="nw">s = ½ + t · i</span>.</p>
+  <div class="plot" id="fig-linie"></div>
+</section>
+
+<section id="primzahlen">
+  <h2>8. Was hat das mit Primzahlen zu tun?</h2>
+  <p>Eine Primzahl lässt sich nur durch 1 und sich selbst teilen: 2, 3, 5, 7, 11 und so weiter. Aus ihnen kann man jede andere Zahl zusammenbauen, und zwar immer nur auf eine Art. Zum Beispiel ist <span class="nw">12 = 2 · 2 · 3 = 2<sup>2</sup> · 3</span>.</p>
+  <h3>In Zeta stecken die Primzahlen</h3>
+  <p>Erinnere dich an die Summe für ζ(2):</p>
+  <div class="formel">ζ(2) = <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>1</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>2</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>3</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>4</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>5</mn><mn>2</mn></msup></mfrac></math> + …</div>
+  <p>Unter den Bruchstrichen stehen der Reihe nach alle natürlichen Zahlen: 1, 2, 3, 4, 5 und so weiter. Der Mathematiker <a href="https://de.wikipedia.org/wiki/Leonhard_Euler" target="_blank" rel="noopener">Leonhard Euler</a> hat entdeckt, dass man diese Summe auch ganz anders schreiben kann, nur mit Primzahlen. Jede Primzahl bekommt eine Klammer, und alle Klammern werden miteinander multipliziert:</p>
+  <div class="formel">ζ(2) = <span class="nw">(1 + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>2</mn><mn>2</mn></msup></mfrac></math> + <span class="wahl"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>4</mn><mn>2</mn></msup></mfrac></math></span> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>8</mn><mn>2</mn></msup></mfrac></math> + …)</span><br>
+  <span style="visibility:hidden">ζ(2) </span>· <span class="nw">(1 + <span class="wahl"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>3</mn><mn>2</mn></msup></mfrac></math></span> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>9</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>27</mn><mn>2</mn></msup></mfrac></math> + …)</span><br>
+  <span style="visibility:hidden">ζ(2) </span>· <span class="nw">(<span class="wahl">1</span> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>5</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>25</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>125</mn><mn>2</mn></msup></mfrac></math> + …)</span><br>
+  <span style="visibility:hidden">ζ(2) </span>· …</div>
+  <p>In der ersten Klammer stehen unter den Bruchstrichen die Potenzen von 2, also 2, 4, 8 und so weiter. In der zweiten stehen die Potenzen von 3, also 3, 9, 27, und in der dritten die Potenzen von 5, also 5, 25, 125. Beim Ausmultiplizieren nimmst du aus jeder Klammer einen Eintrag. Nimm zum Beispiel die grünen: Aus 4 · 3 · 1 wird 12, du bekommst also <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>12</mn><mn>2</mn></msup></mfrac></math>. Aus allen weiteren Klammern nimmst du die 1.</p>
+  <p>So entsteht jede Zahl genau einmal, weil man jede Zahl nur auf eine Art aus Primzahlen bauen kann. Heraus kommt wieder die alte Summe. Das klappt nicht nur für 2, sondern für jedes s, für das die Summe einen Wert hat.</p>
+  <p>Ist das nicht nur dieselbe Zahl, anders aufgeschrieben? Ja, aber genau das ist nützlich. Für die Summe musst du keine einzige Primzahl kennen, du gehst einfach 1, 2, 3, 4 und so weiter durch. Für das Produkt brauchst du alle Primzahlen. Trotzdem kommt dasselbe heraus. Was man über die Summe herausfindet, verrät deshalb etwas über die Primzahlen.</p>
+  <p>Ein Beispiel: Gibt es unendlich viele Primzahlen? Aus Kapitel 1 wissen wir, dass die Summe bei s = 1 unendlich groß wird. Nehmen wir an, es gäbe nur endlich viele Primzahlen. Dann hätte das Produkt nur endlich viele Klammern. Jede davon ergibt bei s = 1 eine ganz normale Zahl, die erste zum Beispiel <span class="nw">1 + <math displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><mn>4</mn></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><mn>8</mn></mfrac></math> + … = 2</span>. Endlich viele normale Zahlen malgenommen ergeben aber nie unendlich. Also muss es unendlich viele Primzahlen geben. Das haben wir allein aus der Summe gelernt, ohne nach Primzahlen zu suchen.</p>
+  <h3>Was die Nullstellen verraten</h3>
+  <p>Riemann ging noch viel weiter. Zeta verrät nicht nur, dass es unendlich viele Primzahlen gibt, sondern auch, wo sie liegen. Dafür zeichnen wir einen Graphen. Nach rechts gehen die Zahlen, und die Höhe über jeder Zahl sagt, wie viele Primzahlen es bis dorthin gibt. Über der 10 ist die Höhe also 4, denn bis 10 gibt es die vier Primzahlen 2, 3, 5 und 7. Über der 50 ist sie 15.</p>
+  <p>So entsteht eine Treppe: Bei jeder Primzahl geht es eine Stufe nach oben, dazwischen bleibt es flach. Die Stufen kommen unregelmäßig, ein einfaches Muster ist nicht zu sehen.</p>
+  <p>Riemann hat einen Weg gefunden, diese Treppe Schritt für Schritt nachzubauen.</p>
+  <p><strong>Schritt 1: eine glatte Kurve.</strong> Für den Anfang nehmen wir eine Kurve, die ungefähr so ansteigt wie die Treppe, aber keine Stufen hat. Sie läuft mitten durch die Treppe hindurch. Über der 20 hat sie zum Beispiel die Höhe 7,45. Richtig wäre 8.</p>
+  <p><strong>Schritt 2: Wellen als Korrektur.</strong> Zu jeder Nullstelle der Zeta-Funktion auf der grünen Linie gehört eine Welle. Wo die Welle über null liegt, war die Kurve zu niedrig und wird angehoben. Wo sie unter null liegt, wird die Kurve abgesenkt. So sehen die ersten drei Wellen aus:</p>
+  <div class="plot" id="fig-wellen"></div>
+  <p><strong>Schritt 3: alles zusammenzählen.</strong> An jeder Stelle addieren wir zur Höhe der glatten Kurve die Höhen der Wellen. Über der 20 wird mit den ersten 10 Wellen aus 7,45 schon 8,13. Mit 40 Wellen sind es 8,00. Weil wir das an jeder Stelle machen, bekommt die ganze Kurve nach und nach Stufen und schmiegt sich an die Treppe an:</p>
+  <div class="plot" id="fig-treppe"></div>
+  <p>Mit allen unendlich vielen Nullstellen trifft man die Treppe genau. Die Nullstellen wissen also, wo die Primzahlen liegen.</p>
+  <p><strong>Für alle, die es genau wissen wollen:</strong> Gehört die Nullstelle zum Imaginärteil t, dann sieht ihre Welle an der Stelle x ungefähr so aus:</p>
+  <div class="formel">Welle(x) ≈ − <math displaystyle="true"><mfrac><mrow><mn>2</mn><mo>·</mo><msqrt><mi>x</mi></msqrt></mrow><mrow><mi>t</mi><mo>·</mo><mi>ln</mi><mspace width="0.25em"/><mi>x</mi></mrow></mfrac></math> · <span class="nw">sin(t · ln x)</span></div>
+  <p>Der Sinus macht das Auf und Ab. Je größer t ist, desto schneller schwingt die Welle und desto niedriger ist sie. Der natürliche Logarithmus ln x wächst immer langsamer, deshalb werden die Wellen nach rechts hin breiter. Die Wurzel aus x kommt vom Realteil ½, denn √x ist dasselbe wie x<sup>½</sup>. Bei kleinen x kommen noch Korrekturen dazu. In den Bildern sind sie eingerechnet.</p>
+  <h3>Und die Vermutung?</h3>
+  <p>Wie hoch werden die Wellen weit draußen, bei sehr großen Zahlen? Das hängt vom Realteil der Nullstelle ab, denn er ist die Hochzahl von x. Beim Realteil ½ wächst die Welle wie x<sup>½</sup>, also wie √x.</p>
+  <p>Zum Vergleich erfinden wir eine Nullstelle, die neben der Linie liegt, mit Realteil 0,8. Ihre Welle würde wie x<sup>0,8</sup> wachsen. Die Tabelle vergleicht nur diesen Teil der Formel, denn der Rest wächst bei beiden gleich:</p>
+  <table class="wachstum">
+    <thead><tr><th scope="col">x</th><th scope="col">Realteil ½</th><th scope="col">Realteil 0,8</th></tr></thead>
+    <tbody>
+      <tr><td>100</td><td>10</td><td>40</td></tr>
+      <tr><td>1 Million</td><td>1000</td><td>63.000</td></tr>
+      <tr><td>1 Billion</td><td>1 Million</td><td>4 Milliarden</td></tr>
+    </tbody>
+  </table>
+  <p>Bei einer Billion wäre die erfundene Welle also rund 4000-mal so stark wie die anderen. Sie würde die Treppe weit von der glatten Kurve wegziehen. Es gäbe dann Gegenden mit auffällig vielen Primzahlen und andere mit auffällig wenigen.</p>
+  <p>Die Riemann-Vermutung sagt: So einen Ausreißer gibt es nicht. Alle Wellen wachsen nur wie √x. Die Treppe bleibt also so nah an der glatten Kurve, wie es überhaupt möglich ist, und die Primzahlen sind so gleichmäßig verteilt wie möglich.</p>
+  <h3>Warum sind Primzahlen so interessant?</h3>
+  <p>Primzahlen sind die Bausteine aller Zahlen, so wie Atome die Bausteine der Stoffe sind. Sie sind ganz einfach zu erklären, und trotzdem geben sie seit über 2000 Jahren Rätsel auf. Und sie stecken in unserem Alltag: Zwei große Primzahlen malzunehmen, ist für einen Computer leicht. Aus dem Ergebnis die beiden Primzahlen wiederzufinden, ist bei sehr großen Zahlen praktisch unmöglich. Darauf beruhen wichtige Verfahren, die Nachrichten und Daten im Internet schützen.</p>
+</section>
+
+
+<section id="geschichte">
+  <h2>9. Die Geschichte der Vermutung</h2>
+  <p>Mehr als 160 Jahre lang war die Riemann-Vermutung eines der berühmtesten offenen Rätsel der Mathematik.</p>
+  <table class="wachstum chronik">
+    <tr><th scope="row">1859</th><td>Bernhard Riemann schreibt die Vermutung in einem kurzen Aufsatz über Primzahlen auf, fast nebenbei. Einen strengen Beweis hätte er gern, notiert er, doch die Suche habe er „nach einigen flüchtigen vergeblichen Versuchen vorläufig bei Seite gelassen“.</td></tr>
+    <tr><th scope="row">1900</th><td>David Hilbert stellt in Paris eine Liste der wichtigsten offenen Probleme der Mathematik vor. Die Riemann-Vermutung gehört dazu.</td></tr>
+    <tr><th scope="row">1914</th><td>Godfrey Harold Hardy beweist: Auf der grünen Linie liegen unendlich viele Nullstellen. Ob wirklich alle dort liegen, bleibt offen.</td></tr>
+    <tr><th scope="row">2000</th><td>Das Clay-Institut wählt sieben große Probleme aus und setzt auf jedes eine Million Dollar Preisgeld aus. Die Riemann-Vermutung ist eines davon.</td></tr>
+    <tr><th scope="row">2020</th><td>Computer haben mehr als zwölf Billionen Nullstellen nachgerechnet. Alle liegen auf der Linie. Ein Beweis ist das nicht, denn es gibt unendlich viele.</td></tr>
+    <tr><th scope="row">20.&nbsp;November 2026</th><td>Levent Alpöge, Mathematiker bei der KI-Firma Anthropic, stellt einen Beweis vor, den er zusammen mit der KI Claude erarbeitet hat. Er ist in der Sprache Lean geschrieben, die ein Computer Schritt für Schritt nachprüft. Am selben Tag erscheint ein Entwurf von Alessandro Masullo, der ohne KI entstanden ist. Darin finden sich schnell Lücken, er beweist die Vermutung in dieser Form nicht.</td></tr>
+    <tr><th scope="row">21.&nbsp;November 2026</th><td>Fachleute hinter Lean erklären, sie hätten volles Vertrauen in Alpöges Beweis.</td></tr>
+    <tr><th scope="row">Dezember 2026</th><td>Das Clay-Institut bleibt bei seinen Regeln: Vor einer Entscheidung über das Preisgeld müssen mindestens zwei Jahre vergehen, und Menschen sollen den Beweis verstanden haben.</td></tr>
+  </table>
+  <h3>Und jetzt?</h3>
+  <p>Der Computer hat den Beweis geprüft, aber die Menschen haben ihn noch nicht ganz verstanden. Eine vollständige, für Menschen lesbare Fassung in einer Fachzeitschrift gibt es noch nicht. Auch das Preisgeld ist noch nicht vergeben.</p>
+  <p class="gg-meta">Stand: 22. Dezember 2026. Das kann sich schnell ändern.</p>
+  <p class="quellen">Quellen: <a href="https://en.wikipedia.org/wiki/Riemann_hypothesis">Wikipedia zur Riemann-Vermutung</a>, <a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis">Wikipedia zu Alpöges Beweis</a>, <a href="https://www.snexplores.org/article/ai-solved-riemann-proof-math-mystery">Science News Explores</a>, <a href="https://www.mathematik.de/dmv-blog/5395-riemannsche-vermutung-bewiesen">DMV-Blog</a>, <a href="https://www.claymath.org/news/millennium-prize-problems-update/">Clay-Institut</a>, <a href="https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/">The Decoder zum Preis</a>, <a href="https://xenospectrum.com/en/masullo-riemann-proof-draft-release/">XenoSpectrum zu Masullo</a>.</p>
+  <p class="gg-meta">Dieser Entwurf wurde mit Claude erstellt, einer KI von Anthropic. Alpöge arbeitet bei Anthropic.</p>
+</section>
+
+</div>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="zeta.js"></script>
+<script src="landscape.js"></script>
+<script src="figures.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  // jedes Bild einzeln absichern: ein Fehler darf die anderen nicht mitreißen
+  const run = (id, fn) => { try { fn($(id)); } catch (e) { console.error(id, e); $(id).textContent = "Diese Zeichnung konnte nicht geladen werden."; } };
+  run("land-hero", (d) => Landscape.mount(d, { bruno: true, mode: "full", part: "re" }));
+  run("fig-ebene", (d) => Figures.plane(d));
+  run("fig-summe1", (d) => Figures.sum2(d, { reell: true }));
+  run("fig-summek", (d) => Figures.sumComplex(d));
+  run("fig-terms", (d) => Figures.terms(d));
+  run("fig-real", (d) => Figures.real(d));
+  run("fig-spiral", (d) => Figures.spiral(d));
+  run("land-serie", (d) => Landscape.mount(d, { mode: "series", part: "re" }));
+  run("fig-fortsetzung", (d) => Figures.realContinuation(d));
+  run("fig-richtungen", (d) => Figures.tinyF(d));
+  run("fig-kreise", (d) => Figures.patch(d));
+  run("land-null", (d) => Landscape.mountZeros(d));
+  run("land-bruno", (d) => {
+    const klein = $("bruno-klein"), dialog = $("bruno-dialog"), auf = klein.querySelector(".bruno-auf");
+    // dasselbe Bild wandert zwischen kleiner Fassung und großem Fenster hin und her
+    if (!Landscape.mount(d, { bruno: true, mode: "full", part: "re", small: () => klein.contains(d) })) { auf.remove(); return; }
+    auf.addEventListener("click", () => { klein.style.minHeight = klein.offsetHeight + "px"; dialog.appendChild(d); dialog.showModal(); });
+    dialog.querySelector(".bruno-zu").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", () => { klein.prepend(d); klein.style.minHeight = ""; });
+  });
+  run("land-voll", (d) => Landscape.mount(d, { mode: "full", part: "re", toggleMode: true, toggleParts: true }));
+  run("fig-linie", (d) => Figures.criticalLine(d));
+  run("fig-wellen", (d) => Figures.primeWaves(d));
+  run("fig-treppe", (d) => Figures.primeStairs(d));
+})();
+</script>
+</body>
+</html>
