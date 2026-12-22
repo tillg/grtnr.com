@@ -212,4 +212,33 @@ textarea.gg-input { height: auto; min-height: 96px; padding: var(--gg-space-2) v
 .gg-icon-btn:hover { background: var(--gg-bg-2); color: var(--gg-heading) }
 .gg-icon-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round }
 
+/* language switch: names in their own language, no flags. Up to three languages as a row, more as a menu */
+.gg-lang { display: inline-flex }
+.gg-lang-row { display: inline-flex; gap: 2px; padding: 2px; background: var(--gg-bg-2); border-radius: var(--gg-radius-m) }
+.gg .gg-lang a { display: flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 var(--gg-space-3); border-radius: var(--gg-radius-s); color: var(--gg-text-2); font: 400 14px var(--gg-font-body); text-decoration: none; white-space: nowrap; transition: background var(--gg-fast) var(--gg-ease), color var(--gg-fast) var(--gg-ease) }
+.gg .gg-lang a:hover { color: var(--gg-heading) }
+.gg .gg-lang a[aria-current] { background: var(--gg-bg); color: var(--gg-heading); font-weight: 600; box-shadow: inset 0 0 0 1px var(--gg-hairline) }
+.gg-lang details { position: relative }
+.gg-lang summary { display: inline-flex; align-items: center; gap: var(--gg-space-2); height: 32px; padding: 0 var(--gg-space-3); border-radius: var(--gg-radius-m); color: var(--gg-heading); font: 400 14px var(--gg-font-body); cursor: pointer; list-style: none }
+.gg-lang summary::-webkit-details-marker { display: none }
+.gg-lang summary:hover, .gg-lang details[open] summary { background: var(--gg-bg-2) }
+.gg-lang summary svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round }
+.gg-lang-menu { position: absolute; z-index: 10; top: calc(100% + 4px); right: 0; min-width: 160px; padding: var(--gg-space-1); background: var(--gg-bg); border: var(--gg-line) solid var(--gg-hairline); border-radius: var(--gg-radius-m); box-shadow: 0 8px 24px rgba(0,0,0,.12) }
+.gg .gg-lang-menu a { justify-content: flex-start }
+.gg .gg-lang-menu a:hover { background: var(--gg-bg-2) }
+.gg .gg-lang-menu a[aria-current] { background: var(--gg-accent-soft); color: var(--gg-accent); box-shadow: none }
+.gg-sidebar .gg-lang { display: flex; margin: var(--gg-space-1) var(--gg-space-3) 0 }
+.gg-sidebar .gg-lang-row { display: flex; flex: 1; background: rgba(255,255,255,.06) }
+.gg .gg-sidebar .gg-lang a { flex: 1; padding: 0 var(--gg-space-2); font-size: 13px; color: var(--gg-sidebar-text) }
+.gg .gg-sidebar .gg-lang a:hover { color: var(--gg-sidebar-text-2) }
+.gg .gg-sidebar .gg-lang a[aria-current] { background: var(--gg-sidebar-2); color: var(--gg-sidebar-text-2); box-shadow: none }
+
+/* hint for visitors who read another language (added by gg-lang.js) */
+.gg-lang-hint { display: flex; align-items: center; justify-content: space-between; gap: var(--gg-space-3); max-width: var(--gg-column); margin: 0 auto var(--gg-space-5); padding: var(--gg-space-1) var(--gg-space-2) var(--gg-space-1) var(--gg-space-4); background: var(--gg-bg-2); border-radius: var(--gg-radius-m); font-size: 14px }
+.gg-lang-hint .gg-icon-btn { flex: none }
+.gg-lang-hint .gg-icon-btn:hover { background: var(--gg-bg-3) }
+
+/* long German compounds may break in headings, never in the middle of a short word */
+.gg :is(h1, h2, h3, h4, .gg-display):lang(de) { hyphens: auto; hyphenate-limit-chars: 12 5 5 }
+
 @media (prefers-reduced-motion: reduce) { .gg * { transition: none !important; animation: none !important } }

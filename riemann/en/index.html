@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Riemann Hypothesis, explained</title>
+<meta name="claude:search" content="An explainer page on the zeta function and the Riemann Hypothesis for people without a maths degree. With sliders, drawings and a rotatable zeta landscape that Bruno the bear walks through. Style: calm, greys with one green accent.">
+<link rel="alternate" hreflang="de" href="../index.html">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="x-default" href="../index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&family=Roboto+Mono&display=swap">
+<link rel="stylesheet" href="../green-graphite.css">
+<script src="../gg-lang.js" defer></script>
+<style>
+html { scroll-behavior: smooth; scroll-padding-top: 12px }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+.gg-main section { padding-top: var(--gg-space-6) }
+.gg-main section + section { border-top: 1px solid var(--gg-hairline); margin-top: var(--gg-space-7) }
+.gg-column { max-width: 960px; min-width: 0 }
+.plot { margin: var(--gg-space-5) 0; min-width: 0 }
+.formel { font: 500 clamp(17px, 4.6vw, 22px)/1.7 var(--gg-font-heading); color: var(--gg-heading); margin: var(--gg-space-4) 0 var(--gg-space-5) }
+.formel sup { font-size: .65em }
+math { font-family: inherit }
+/* das Wurzelzeichen braucht die Mathe-Schrift, sonst verschwindet es */
+msqrt { font-family: math }
+msqrt > * { font-family: var(--gg-font-heading) }
+mfrac { padding: 0 .1em }
+.nw { white-space: nowrap }
+.formel { line-height: 2.4 !important }
+.teile { display: flex; align-items: flex-start; gap: .3em; line-height: 1.4 !important; padding-bottom: 46px }
+.teile > .plus { padding: 0 1.3em }
+.teil { position: relative; display: block; min-width: .7em; text-align: center }
+.teil small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font: 400 14px/1.3 var(--gg-font-body); color: var(--gg-text-2); white-space: nowrap }
+.brand { display: block; padding: 4px 12px 8px; color: var(--gg-sidebar-text-2); font: 500 16px var(--gg-font-heading) }
+.quellen { font-size: 14px }
+@media (max-width: 860px) {
+  .gg-sidebar nav { display: flex; overflow-x: auto; gap: 2px }
+  .gg-sidebar .gg-nav-item { flex: none }
+  .gg-sidebar .gg-nav-item { height: 40px }
+  .brand { display: none }
+}
+.bruno-klein { position: relative; box-sizing: border-box; width: min(100%, 380px); margin: 0 0 24px; padding: 4px 4px 28px; }
+.bruno-klein .ls-foot, .bruno-klein .ls-label { display: none; }
+.bruno-klein .ls-canvas { pointer-events: none; }
+.bruno-auf { position: absolute; inset: 0; width: 100%; padding: 0 0 4px; border: 1px solid var(--gg-hairline-strong); border-radius: var(--gg-radius-m, 6px); background: transparent; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; font: 600 14px var(--gg-font-body); color: var(--gg-heading); }
+.bruno-auf:hover, .bruno-auf:focus-visible { border-color: var(--gg-accent); }
+.bruno-dialog { box-sizing: border-box; width: min(96vw, 1200px); max-width: none; max-height: 96vh; padding: 16px 24px 24px; overflow: auto; border: 1px solid var(--gg-hairline-strong); border-radius: var(--gg-radius-m, 6px); background: var(--gg-bg); color: var(--gg-text); }
+.bruno-dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.bruno-zu { display: block; margin: 0 0 8px auto; }
+.wahl { color: var(--gg-accent); font-weight: 700 }
+.wachstum { border-collapse: collapse; margin: 0 0 var(--gg-space-4); font-variant-numeric: tabular-nums }
+.wachstum th, .wachstum td { padding: 8px 24px 8px 0; text-align: left; border-bottom: 1px solid var(--gg-hairline) }
+.wachstum th { color: var(--gg-heading); font-weight: 600 }
+.chronik th, .chronik td { vertical-align: top; padding-right: 16px }
+.chronik td { padding-right: 0 }
+.ai-notice { margin: 0 0 var(--gg-space-5); padding: var(--gg-space-3) var(--gg-space-4); border-radius: var(--gg-radius-m); background: var(--gg-danger); color: var(--gg-bg); font: 600 16px/1.5 var(--gg-font-heading); text-align: center }
+</style>
+</head>
+<body class="gg">
+<div class="gg-page">
+<aside class="gg-sidebar">
+  <span class="brand">Riemann Hypothesis</span>
+  <nav class="gg-lang" aria-label="Language"><div class="gg-lang-row">
+    <a href="../index.html" lang="de" hreflang="de" data-hint="Diese Seite gibt es auch auf Deutsch" data-close="Schließen">Deutsch</a>
+    <a href="index.html" lang="en" hreflang="en" aria-current="page">English</a>
+  </div></nav>
+  <nav aria-label="Sections">
+    <a class="gg-nav-item" href="#start">Start</a>
+    <a class="gg-nav-item" href="#reell">1. The sum</a>
+    <a class="gg-nav-item" href="#komplex">2. Arrows</a>
+    <a class="gg-nav-item" href="#gebirge">3. Landscape</a>
+    <a class="gg-nav-item" href="#luecke">4. The edge</a>
+    <a class="gg-nav-item" href="#richtungen">5. Directions</a>
+    <a class="gg-nav-item" href="#eindeutig">6. Only one</a>
+    <a class="gg-nav-item" href="#ausblick">7. The hypothesis</a>
+    <a class="gg-nav-item" href="#primzahlen">8. Primes</a>
+    <a class="gg-nav-item" href="#geschichte">9. History</a>
+  </nav>
+</aside>
+<main class="gg-main">
+<div class="gg-column">
+
+<header class="ai-notice">This page has been translated from German by AI.</header>
+
+<section id="start">
+  <h1 class="gg-display">The Riemann Hypothesis</h1>
+  <p class="gg-lead">For 167 years it was open. In November 2026 came a computer-checked proof. Here you walk step by step to the question it is all about.</p>
+  <div class="plot" id="land-hero"></div>
+  <p>This is the mountain landscape of the zeta function. Bruno is walking on the line that the whole hypothesis turns on. Now you’ll see how this landscape comes about.</p>
+</section>
+
+<section id="reell">
+  <h2>1. A sum that never stops</h2>
+  <p>The Riemann Hypothesis is a statement about the <strong>zeros of the zeta function</strong>, that is, about the places where this function has the value zero. So we look at the zeta function first.</p>
+  <p>Take a number and call it s. The zeta function turns it into an infinitely long sum:</p>
+  <div class="formel">ζ(s) = 1 + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mi>s</mi></msup></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>3</mn><mi>s</mi></msup></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>4</mn><mi>s</mi></msup></mrow></mfrac></math> + …</div>
+  <p>The symbol ζ is a Greek letter called zeta.</p>
+  <p>Put in s = 2:</p>
+  <div class="formel">ζ(2) = 1 + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mn>2</mn></msup></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>3</mn><mn>2</mn></msup></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>4</mn><mn>2</mn></msup></mrow></mfrac></math> + …<br>
+  <span style="visibility:hidden">ζ(2) </span>= 1 + 0.25 + 0.111 + 0.063 + …</div>
+  <p>Picture each number as an arrow, as long as the number. If you join the arrows end to end, you see where the sum arrives:</p>
+  <div class="plot" id="fig-summe1"></div>
+  <p>The numbers being added <strong>get smaller very quickly</strong>. The tenth one is only 0.01. The hundredth is 0.0001.</p>
+  <p>They get smaller so quickly that the sum stays finite, although it never stops.</p>
+  <div class="plot" id="fig-terms"></div>
+  <p>The picture shows how the sum grows. At first it takes big jumps. Then the steps get smaller and smaller. The dots nestle up to the green line from below and never go above it. The number that the sum creeps towards in this way is called its <strong>limit</strong>. Here it is 1.6449…, which is exactly <math displaystyle="true"><mfrac><mrow><msup><mi>π</mi><mn>2</mn></msup></mrow><mrow><mn>6</mn></mrow></mfrac></math>.</p>
+  <p>What matters is that the numbers get smaller <strong>quickly</strong>. If you put in s = 1, you get:</p>
+  <div class="formel">ζ(1) = 1 + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>6</mn></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>7</mn></mrow></mfrac></math> + <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac></math> + …<br>
+  <span style="visibility:hidden">ζ(1) </span>= 1 + 0.5 + 0.333 + 0.25 + 0.2 + 0.167 + 0.143 + 0.125 + …</div>
+  <p>Here too the numbers get smaller, but too slowly. This sum grows without end and becomes bigger than any number you can name. So you can think of it as infinitely large. But infinity is not a number. That’s why mathematicians say: ζ(1) has no value.</p>
+  <p>In fact, the sum only gives a value for s greater than 1. Here you can change s yourself:</p>
+  <div class="plot" id="fig-real"></div>
+  <p>So far we have only put quite ordinary numbers in for s, the <strong>real numbers</strong>. Maybe you remember: in mathematics they are written as a big ℝ 🙂 The result was always such a number too. So we have looked at the zeta function from ℝ to ℝ, or more precisely: for all real numbers greater than 1.</p>
+  <p>In mathematical notation:</p>
+  <div class="formel">ζ : ℝ → ℝ <span class="nw">&nbsp;(for s &gt; 1)</span></div>
+</section>
+
+<section id="komplex">
+  <h2>2. Numbers become arrows</h2>
+  <p>Now s is allowed to be a <strong>complex number</strong>. Maybe you still know this from school: a complex number is made of a <strong>real part</strong> and an <strong>imaginary part</strong>.</p>
+  <div class="formel teile" aria-label="s equals r plus t times i. r is the real part, t the imaginary part.">
+    <span>s =</span>
+    <span class="teil"><span>r</span><small aria-hidden="true">↑<br>real part</small></span>
+    <span class="plus">+</span>
+    <span class="teil"><span>t</span><small aria-hidden="true">↑<br>imaginary part</small></span>
+    <span>· i</span>
+  </div>
+  <p>You can use the real part and the imaginary part like x and y on a graph from school. That gives every complex number its point in a plane. You can picture it as a <strong>point</strong> or as an <strong>arrow</strong> pointing from zero to that point. Both mean the same number. For example s = 2 + 3i:</p>
+  <div class="plot" id="fig-ebene"></div>
+  <p>Each term of the sum then also becomes an arrow in this plane. Adding now means: joining arrow to arrow.</p>
+  <p>In chapter 1 you saw: for ζ(2), that is, for a purely real number, the sum stays on the real axis. And what happens with a truly complex number? Let’s take our example s = 2 + 3i:</p>
+  <div class="formel">ζ(2 + 3i) = 1 + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>2</mn><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mi>i</mi></mrow></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>3</mn><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mi>i</mi></mrow></msup></mfrac></math> + …</div>
+  <p>We chose this example on purpose so that the arrows are exactly as long as for ζ(2): 1, then 0.25, then 0.111. (Why that is would be an explanation of its own.) What’s new is that they now point in different directions. The chain leaves the real axis and winds around. Even so, it arrives at a point:</p>
+  <div class="plot" id="fig-summek"></div>
+  <p>This point is the value: ζ(2 + 3i) ≈ 0.798 − 0.114i. A complex number has turned into a complex number again.</p>
+  <p>Here you can try other values for s. If the real part is greater than 1, the chain always arrives at a point.</p>
+  <div class="plot" id="fig-spiral"></div>
+</section>
+
+<section id="gebirge">
+  <h2>3. The landscape</h2>
+  <p>How do we now draw a function that goes from the complex numbers to the complex numbers? The input is a complex number, so it has a real part and an imaginary part. So does the output.</p>
+  <div class="formel">ζ : ℂ → ℂ</div>
+  <p>Together that would be four directions, and we can’t draw that many. So we look only at the real part of the output. It becomes the <strong>height</strong> above the plane of inputs.</p>
+  <p>In the picture, <strong>s</strong> is the input. Every point on the ground is an s, with its real part and its imaginary part. The height above it is the real part of ζ(s).</p>
+  <p>The thick dark line is the curve from section 1. There the imaginary part is zero, so s is a real number. It starts at the peak at s = 1.</p>
+  <p><strong>You can turn the landscape:</strong> click into it, hold the mouse button down and drag.</p>
+  <div class="plot" id="land-serie"></div>
+  <p>In the picture the ground on the left is empty. Why? As soon as the real part of s is <strong>1 or less</strong>, the sum no longer gives you a number:</p>
+  <ul>
+    <li>If s is real, for example 1 or 0.5, the sum grows past every bound. It becomes infinitely large.</li>
+    <li>If s is complex, the chain of arrows never arrives at a point. It keeps going round in circles, often even in bigger and bigger ones.</li>
+  </ul>
+  <p>In both cases there is no result, and so there is no height there either.</p>
+</section>
+
+<section id="luecke">
+  <h2>4. At the edge</h2>
+  <p>The terrain stops at a straight edge. To the right of it lies a gentle hilly landscape without kinks or jumps. To the left of it there is nothing, because the sum gives no value there.</p>
+  <p>Can we go on painting the landscape to the left, so that it stays nicely smooth everywhere, without kinks or jumps? The mathematical term for “smooth” is <strong>differentiable</strong>: however far you zoom in, there are never any jumps or kinks. For comparison, let’s look at a simple curve with x and y, as you know it from school. It can be continued smoothly in very many, even infinitely many, ways. None of them is “the right one”. The curve below is not zeta, it only shows the principle.</p>
+  <div class="plot" id="fig-fortsetzung"></div>
+</section>
+
+<section id="richtungen">
+  <h2>5. From every direction</h2>
+  <p><strong>Differentiable</strong> means: however far you zoom in, there are never any jumps or kinks. Close up, the curve looks more and more like a straight line. On a line you can approach a point only from the left or from the right. Both sides must give the same slope. Nothing more is asked.</p>
+  <p>And with complex numbers? There the input is a point in a plane, and so is the output. In your mind, draw a tiny F in the plane of inputs. Put every point of it into the function and draw the results. That gives a new picture. What has become of the F?</p>
+  <p><strong>Complex differentiable</strong> means: it is still the same F. It may be turned, and it may be bigger or smaller. But it must not be distorted and not mirrored.</p>
+  <div class="plot" id="fig-richtungen"></div>
+  <p>The F has strokes going right and going up. For it to keep its shape, all strokes must grow by the same amount and turn by the same amount, whatever direction they point in. The tinier the F, the more exactly this has to hold.</p>
+  <p>This demand is enormously strict. Mirroring looks completely harmless and smooth, and still fails. Zeta passes the test everywhere it is defined so far, that is, everywhere the sum has a finite value.</p>
+</section>
+
+<section id="eindeutig">
+  <h2>6. There is only one continuation</h2>
+  <p>The strictness has an astonishing consequence: if you know a complex differentiable function only on a small patch, it is fixed everywhere. On the whole plane there is at most one way to continue it. Mathematicians call this the <strong>identity theorem</strong>.</p>
+  <p>That is exactly what we need for zeta. To the right of 1 we know the values, because the sum gives them there. Even a small patch of that is enough, and all the rest is fixed.</p>
+  <div class="plot" id="fig-kreise"></div>
+  <p>That there is at most one continuation follows from the strictness. That there is one at all was shown by Bernhard Riemann in 1859. It covers the whole landscape, only at s = 1 a hole remains. There the function becomes infinitely large.</p>
+  <p>You can see how astonishing this is at s = −1. Let’s put −1 into the old sum, although it doesn’t actually apply there:</p>
+  <div class="formel">ζ(−1) = 1 + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>2</mn><mrow><mo>−</mo><mn>1</mn></mrow></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>3</mn><mrow><mo>−</mo><mn>1</mn></mrow></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>4</mn><mrow><mo>−</mo><mn>1</mn></mrow></msup></mfrac></math> + …<br>
+  <span style="visibility:hidden">ζ(−1) </span>= 1 + 2 + 3 + 4 + …</div>
+  <p>That is simply all the natural numbers added up. This sum becomes infinitely large, so it has no value. But the continuation has one at the same place. From now on ζ always means this continuation, and then:</p>
+  <div class="formel">ζ(−1) = <span class="nw">−<math displaystyle="true"><mfrac><mn>1</mn><mn>12</mn></mfrac></math></span></div>
+  <p>That’s why you sometimes read the baffling sentence “1 + 2 + 3 + 4 + … = <span class="nw">−<math displaystyle="true"><mfrac><mn>1</mn><mn>12</mn></mfrac></math></span>”. Taken literally it is false: if you add only positive numbers, you never end up at a negative one. What is meant is: if you continue zeta in the only possible way, then where the sum 1 + 2 + 3 + 4 + … would stand, there is the value <span class="nw">−<math displaystyle="true"><mfrac><mn>1</mn><mn>12</mn></mfrac></math></span>.</p>
+  <p>This is what the whole landscape looks like with the continuation:</p>
+  <div class="plot" id="land-voll"></div>
+</section>
+
+<section id="ausblick">
+  <h2>7. The hypothesis</h2>
+  <p>Where exactly does ζ become zero? You see that best when the height of the landscape is the absolute value of ζ(s), that is, the distance of the result from zero. Where this landscape touches the ground, there is a zero. The green dots show such places:</p>
+  <div class="plot" id="land-null"></div>
+  <p>Some are easy to find. They lie on the left on the real axis: −2, −4, −6 and so on. A very flat valley runs there. It touches the ground only at exactly these points.</p>
+  <p>The exciting zeros lie elsewhere, in the strip between real part 0 and 1.</p>
+  <p>Riemann conjectured: <strong>they all lie exactly in the middle, at real part <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</strong> That is the green line Bruno is walking on at the very top of this page:</p>
+  <div class="bruno-klein" id="bruno-klein"><div id="land-bruno"></div><button class="bruno-auf" type="button">Click to enlarge</button></div>
+  <dialog class="bruno-dialog" id="bruno-dialog" aria-label="Bruno on the critical line"><button class="gg-btn gg-btn--small gg-btn--secondary bruno-zu" type="button">Close</button></dialog>
+  <p>There are infinitely many such zeros. Computers have checked trillions, and all of them were on the line. But a proof has to cover every single one.</p>
+  <p>Imagine we cut the landscape from the first picture of this chapter exactly along the green line and look at the cut edge from the side. All along the line, s has the same real part, namely ½. Only the imaginary part t changes. So every point on the line has the form <span class="nw">s = ½ + t · i</span>.</p>
+  <div class="plot" id="fig-linie"></div>
+</section>
+
+<section id="primzahlen">
+  <h2>8. What does this have to do with prime numbers?</h2>
+  <p>A prime number can only be divided by 1 and by itself: 2, 3, 5, 7, 11 and so on. Every other number can be built from them, and always in just one way. For example <span class="nw">12 = 2 · 2 · 3 = 2<sup>2</sup> · 3</span>.</p>
+  <h3>The primes are inside zeta</h3>
+  <p>Remember the sum for ζ(2):</p>
+  <div class="formel">ζ(2) = <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>1</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>2</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>3</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>4</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>5</mn><mn>2</mn></msup></mfrac></math> + …</div>
+  <p>Below the fraction lines stand all the natural numbers in order: 1, 2, 3, 4, 5 and so on. The mathematician <a href="https://en.wikipedia.org/wiki/Leonhard_Euler" target="_blank" rel="noopener">Leonhard Euler</a> discovered that this sum can also be written quite differently, using only primes. Each prime gets a bracket, and all the brackets are multiplied together:</p>
+  <div class="formel">ζ(2) = <span class="nw">(1 + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>2</mn><mn>2</mn></msup></mfrac></math> + <span class="wahl"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>4</mn><mn>2</mn></msup></mfrac></math></span> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>8</mn><mn>2</mn></msup></mfrac></math> + …)</span><br>
+  <span style="visibility:hidden">ζ(2) </span>· <span class="nw">(1 + <span class="wahl"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>3</mn><mn>2</mn></msup></mfrac></math></span> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>9</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>27</mn><mn>2</mn></msup></mfrac></math> + …)</span><br>
+  <span style="visibility:hidden">ζ(2) </span>· <span class="nw">(<span class="wahl">1</span> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>5</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>25</mn><mn>2</mn></msup></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>125</mn><mn>2</mn></msup></mfrac></math> + …)</span><br>
+  <span style="visibility:hidden">ζ(2) </span>· …</div>
+  <p>In the first bracket the powers of 2 stand below the fraction lines, that is 2, 4, 8 and so on. In the second are the powers of 3, that is 3, 9, 27, and in the third the powers of 5, that is 5, 25, 125. When you multiply out, you take one entry from each bracket. Take the green ones, for example: 4 · 3 · 1 gives 12, so you get <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>12</mn><mn>2</mn></msup></mfrac></math>. From all further brackets you take the 1.</p>
+  <p>In this way every number arises exactly once, because every number can be built from primes in only one way. Out comes the old sum again. This works not just for 2, but for every s for which the sum has a value.</p>
+  <p>Isn’t that just the same number written differently? Yes, but that is exactly what makes it useful. For the sum you don’t need to know a single prime, you just go through 1, 2, 3, 4 and so on. For the product you need all the primes. Still, the same thing comes out. So what you find out about the sum tells you something about the primes.</p>
+  <p>An example: are there infinitely many primes? From chapter 1 we know that the sum becomes infinitely large at s = 1. Suppose there were only finitely many primes. Then the product would have only finitely many brackets. At s = 1 each of them gives a perfectly ordinary number, the first one for example <span class="nw">1 + <math displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><mn>4</mn></mfrac></math> + <math displaystyle="true"><mfrac><mn>1</mn><mn>8</mn></mfrac></math> + … = 2</span>. But finitely many ordinary numbers multiplied together never give infinity. So there must be infinitely many primes. We learned that from the sum alone, without looking for any primes.</p>
+  <h3>What the zeros reveal</h3>
+  <p>Riemann went much further. Zeta reveals not only that there are infinitely many primes, but also where they are. For this we draw a graph. The numbers run to the right, and the height above each number says how many primes there are up to it. So above 10 the height is 4, because up to 10 there are the four primes 2, 3, 5 and 7. Above 50 it is 15.</p>
+  <p>This gives a staircase: at every prime it goes up one step, in between it stays flat. The steps come irregularly, and no simple pattern is to be seen.</p>
+  <p>Riemann found a way to rebuild this staircase step by step.</p>
+  <p><strong>Step 1: the base curve.</strong> To start with, we take a smooth curve that rises roughly like the staircase but has no steps. We call it the base curve. It runs right through the middle of the staircase. Above 20, for example, its height is 7.45. The correct value would be 8.</p>
+  <p><strong>Step 2: waves as a correction.</strong> Every zero of the zeta function on the green line comes with a wave. Where the wave is above zero, the base curve was too low and gets raised. Where it is below zero, the base curve gets lowered. This is what the first three waves look like:</p>
+  <div class="plot" id="fig-wellen"></div>
+  <p><strong>Step 3: add it all up.</strong> At every place we add the heights of the waves to the height of the base curve. Above 20, the first 10 waves already turn 7.45 into 8.13. With 40 waves it is 8.00. Because we do this at every place, the base curve gradually grows steps and nestles up to the staircase:</p>
+  <div class="plot" id="fig-treppe"></div>
+  <p>With all the infinitely many zeros you hit the staircase exactly. So the zeros know where the primes are.</p>
+  <p><strong>For everyone who wants to know exactly:</strong> if the zero belongs to the imaginary part t, its wave at the place x looks roughly like this:</p>
+  <div class="formel">wave(x) ≈ − <math displaystyle="true"><mfrac><mrow><mn>2</mn><mo>·</mo><msqrt><mi>x</mi></msqrt></mrow><mrow><mi>t</mi><mo>·</mo><mi>ln</mi><mspace width="0.25em"/><mi>x</mi></mrow></mfrac></math> · <span class="nw">sin(t · ln x)</span></div>
+  <p>The sine makes it go up and down. The bigger t is, the faster the wave swings and the lower it is. The natural logarithm ln x grows more and more slowly, so the waves get wider towards the right. The square root of x comes from the real part ½, because √x is the same as x<sup>½</sup>. For small x there are further corrections. They are included in the pictures.</p>
+  <p>So all together it is the base curve plus one wave after another:</p>
+  <div class="formel"><span class="nw">staircase(x) ≈ base(x)</span> <span class="nw">+ wave<sub>1</sub>(x)</span> <span class="nw">+ wave<sub>2</sub>(x)</span> <span class="nw">+ wave<sub>3</sub>(x)</span> <span class="nw">+ …</span></div>
+  <p>Put in the formula for each wave and you have the whole sum:</p>
+  <div class="formel"><span class="nw">staircase(x) ≈ base(x)</span> <span class="nw">− <math displaystyle="true"><mfrac><mrow><mn>2</mn><mo>·</mo><msqrt><mi>x</mi></msqrt></mrow><mrow><mi>ln</mi><mspace width="0.25em"/><mi>x</mi></mrow></mfrac></math> ·</span> <span class="nw">( <math displaystyle="true"><mfrac><mrow><mi>sin</mi><mo>(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>·</mo><mi>ln</mi><mspace width="0.25em"/><mi>x</mi><mo>)</mo></mrow><msub><mi>t</mi><mn>1</mn></msub></mfrac></math></span> <span class="nw">+ <math displaystyle="true"><mfrac><mrow><mi>sin</mi><mo>(</mo><msub><mi>t</mi><mn>2</mn></msub><mo>·</mo><mi>ln</mi><mspace width="0.25em"/><mi>x</mi><mo>)</mo></mrow><msub><mi>t</mi><mn>2</mn></msub></mfrac></math></span> <span class="nw">+ <math displaystyle="true"><mfrac><mrow><mi>sin</mi><mo>(</mo><msub><mi>t</mi><mn>3</mn></msub><mo>·</mo><mi>ln</mi><mspace width="0.25em"/><mi>x</mi><mo>)</mo></mrow><msub><mi>t</mi><mn>3</mn></msub></mfrac></math></span> <span class="nw">+ … )</span></div>
+  <p>staircase(x) is the height of the staircase, that is, the number of primes up to x. base(x) is the height of the base curve from step 1. The t’s with the little numbers are the imaginary parts of the zeros on the green line, from smallest to largest: t<sub>1</sub> ≈ 14.13, t<sub>2</sub> ≈ 21.02, t<sub>3</sub> ≈ 25.01 and so on, without end. As above, the corrections that come in for small x are left out, which is why it says ≈.</p>
+  <p><strong>And the base curve?</strong> It has a formula too. It goes back to Riemann, and the values of ζ from chapter 1 are in it again:</p>
+  <div class="formel"><span class="nw">base(x) = 1</span> <span class="nw">+ <math displaystyle="true"><mfrac><mrow><mi>ln</mi><mspace width="0.25em"/><mi>x</mi></mrow><mrow><mn>1</mn><mo>·</mo><mn>1</mn><mo>!</mo><mo>·</mo><mi>ζ</mi><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mfrac></math></span> <span class="nw">+ <math displaystyle="true"><mfrac><mrow><msup><mrow><mo>(</mo><mi>ln</mi><mspace width="0.25em"/><mi>x</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo>·</mo><mn>2</mn><mo>!</mo><mo>·</mo><mi>ζ</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow></mfrac></math></span> <span class="nw">+ <math displaystyle="true"><mfrac><mrow><msup><mrow><mo>(</mo><mi>ln</mi><mspace width="0.25em"/><mi>x</mi><mo>)</mo></mrow><mn>3</mn></msup></mrow><mrow><mn>3</mn><mo>·</mo><mn>3</mn><mo>!</mo><mo>·</mo><mi>ζ</mi><mo>(</mo><mn>4</mn><mo>)</mo></mrow></mfrac></math></span> <span class="nw">+ …</span><br>
+  <span class="nw">− <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>ln</mi><mspace width="0.25em"/><mi>x</mi></mrow></mfrac></math></span> <span class="nw">+ <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>π</mi></mrow></mfrac></math> · arctan</span> <span class="nw">( <math displaystyle="true"><mfrac><mrow><mi>π</mi></mrow><mrow><mi>ln</mi><mspace width="0.25em"/><mi>x</mi></mrow></mfrac></math> )</span></div>
+  <p>This sum never stops either. The exclamation mark means: multiply all the numbers up to there, for example 3! = 1 · 2 · 3 = 6. The last two parts are a correction that only matters for small x. It comes from the zeros −2, −4, −6 and so on from chapter 7. arctan is the arctangent, often tan<sup>−1</sup> on a calculator, worked in radians.</p>
+  <h3>And the hypothesis?</h3>
+  <p>How high do the waves get far out, at very large numbers? That depends on the real part of the zero, because it is the exponent of x. With real part ½, the wave grows like x<sup>½</sup>, that is, like √x.</p>
+  <p>For comparison, let’s invent a zero that lies off the line, with real part 0.8. Its wave would grow like x<sup>0.8</sup>. The table compares only this part of the formula, because the rest grows the same way for both:</p>
+  <table class="wachstum">
+    <thead><tr><th scope="col">x</th><th scope="col">Real part ½</th><th scope="col">Real part 0.8</th></tr></thead>
+    <tbody>
+      <tr><td>100</td><td>10</td><td>40</td></tr>
+      <tr><td>1 million</td><td>1,000</td><td>63,000</td></tr>
+      <tr><td>1 trillion</td><td>1 million</td><td>4 billion</td></tr>
+    </tbody>
+  </table>
+  <p>At a trillion, the invented wave would be about 4,000 times as strong as the others. It would pull the staircase far away from the base curve. There would then be regions with strikingly many primes and others with strikingly few.</p>
+  <p>The Riemann Hypothesis says: there is no such outlier. All waves grow only like √x. So the staircase stays as close to the base curve as is at all possible, and the primes are spread as evenly as possible.</p>
+  <h3>Why are prime numbers so interesting?</h3>
+  <p>Primes are the building blocks of all numbers, just as atoms are the building blocks of matter. They are very easy to explain, and yet they have been posing riddles for more than 2,000 years. And they are part of our everyday life: multiplying two large primes is easy for a computer. Finding the two primes again from the result is practically impossible for very large numbers. Important methods that protect messages and data on the internet rest on this.</p>
+</section>
+
+
+<section id="geschichte">
+  <h2>9. The history of the hypothesis</h2>
+  <p>For more than 160 years the Riemann Hypothesis was one of the most famous open puzzles in mathematics.</p>
+  <table class="wachstum chronik">
+    <tr><th scope="row">1859</th><td>Bernhard Riemann writes down the hypothesis in a short paper on prime numbers, almost in passing. He would like to have a rigorous proof, he notes, but he has put the search aside for now “after some fleeting vain attempts”.</td></tr>
+    <tr><th scope="row">1900</th><td>In Paris, David Hilbert presents a list of the most important open problems in mathematics. The Riemann Hypothesis is one of them.</td></tr>
+    <tr><th scope="row">1914</th><td>Godfrey Harold Hardy proves: infinitely many zeros lie on the green line. Whether really all of them lie there remains open.</td></tr>
+    <tr><th scope="row">2000</th><td>The Clay Institute picks seven great problems and puts a prize of one million dollars on each. The Riemann Hypothesis is one of them.</td></tr>
+    <tr><th scope="row">2020</th><td>Computers have checked more than twelve trillion zeros. All lie on the line. That is not a proof, because there are infinitely many.</td></tr>
+    <tr><th scope="row">20&nbsp;November 2026</th><td>Levent Alpöge, a mathematician at the AI company Anthropic, presents a proof worked out together with the AI Claude. It is written in the language Lean, which a computer checks step by step. On the same day a draft by Alessandro Masullo appears, produced without AI. Gaps are quickly found in it, and in this form it does not prove the hypothesis.</td></tr>
+    <tr><th scope="row">21&nbsp;November 2026</th><td>The experts behind Lean declare that they have full confidence in Alpöge’s proof.</td></tr>
+    <tr><th scope="row">December 2026</th><td>The Clay Institute sticks to its rules: at least two years must pass before a decision on the prize money, and humans should have understood the proof.</td></tr>
+  </table>
+  <h3>What now?</h3>
+  <p>The computer has checked the proof, but people have not yet fully understood it. There is no complete, human-readable version in a journal yet. The prize money has not been awarded either.</p>
+  <p class="gg-meta">As of 22 December 2026. This can change quickly.</p>
+  <p class="quellen">Sources: <a href="https://en.wikipedia.org/wiki/Riemann_hypothesis">Wikipedia on the Riemann Hypothesis</a>, <a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis">Wikipedia on Alpöge’s proof</a>, <a href="https://www.snexplores.org/article/ai-solved-riemann-proof-math-mystery">Science News Explores</a>, <a href="https://www.mathematik.de/dmv-blog/5395-riemannsche-vermutung-bewiesen">DMV blog (in German)</a>, <a href="https://www.claymath.org/news/millennium-prize-problems-update/">Clay Institute</a>, <a href="https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/">The Decoder on the prize</a>, <a href="https://xenospectrum.com/en/masullo-riemann-proof-draft-release/">XenoSpectrum on Masullo</a>.</p>
+  <p class="gg-meta">This draft was created with Claude, an AI by Anthropic. Alpöge works at Anthropic.</p>
+</section>
+
+</div>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../zeta.js"></script>
+<script src="../landscape.js"></script>
+<script src="../figures.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  // guard each picture on its own, so one error does not take down the others
+  const run = (id, fn) => { try { fn($(id)); } catch (e) { console.error(id, e); $(id).textContent = "This drawing could not be loaded."; } };
+  run("land-hero", (d) => Landscape.mount(d, { bruno: true, mode: "full", part: "re" }));
+  run("fig-ebene", (d) => Figures.plane(d));
+  run("fig-summe1", (d) => Figures.sum2(d, { reell: true }));
+  run("fig-summek", (d) => Figures.sumComplex(d));
+  run("fig-terms", (d) => Figures.terms(d));
+  run("fig-real", (d) => Figures.real(d));
+  run("fig-spiral", (d) => Figures.spiral(d));
+  run("land-serie", (d) => Landscape.mount(d, { mode: "series", part: "re" }));
+  run("fig-fortsetzung", (d) => Figures.realContinuation(d));
+  run("fig-richtungen", (d) => Figures.tinyF(d));
+  run("fig-kreise", (d) => Figures.patch(d));
+  run("land-null", (d) => Landscape.mountZeros(d));
+  run("land-bruno", (d) => {
+    const klein = $("bruno-klein"), dialog = $("bruno-dialog"), auf = klein.querySelector(".bruno-auf");
+    // the same picture moves between the small version and the large window
+    if (!Landscape.mount(d, { bruno: true, mode: "full", part: "re", small: () => klein.contains(d) })) { auf.remove(); return; }
+    auf.addEventListener("click", () => { klein.style.minHeight = klein.offsetHeight + "px"; dialog.appendChild(d); dialog.showModal(); });
+    dialog.querySelector(".bruno-zu").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", () => { klein.prepend(d); klein.style.minHeight = ""; });
+  });
+  run("land-voll", (d) => Landscape.mount(d, { mode: "full", part: "re", toggleMode: true, toggleParts: true }));
+  run("fig-linie", (d) => Figures.criticalLine(d));
+  run("fig-wellen", (d) => Figures.primeWaves(d));
+  run("fig-treppe", (d) => Figures.primeStairs(d));
+})();
+</script>
+</body>
+</html>

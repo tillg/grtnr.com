@@ -4,10 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Die Riemann-Vermutung, erklärt</title>
-<meta name="claude:search" content="Eine deutsche Erklärseite zur Zeta-Funktion und zur Riemann-Vermutung für Menschen ohne Mathematikstudium. Mit Reglern, Zeichnungen und einem drehbaren Zeta-Gebirge, durch das der Bär Bruno wandert. Stil: ruhig, Graustufen mit einem grünen Akzent.">
+<meta name="claude:search" content="Eine Erklärseite auf Deutsch und Englisch zur Zeta-Funktion und zur Riemann-Vermutung für Menschen ohne Mathematikstudium. Mit Reglern, Zeichnungen und einem drehbaren Zeta-Gebirge, durch das der Bär Bruno wandert. Stil: ruhig, Graustufen mit einem grünen Akzent.">
+<link rel="alternate" hreflang="de" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&family=Roboto+Mono&display=swap">
 <link rel="stylesheet" href="green-graphite.css">
+<script src="gg-lang.js" defer></script>
 <style>
 html { scroll-behavior: smooth; scroll-padding-top: 12px }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
@@ -18,6 +22,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 12px }
 .formel { font: 500 clamp(17px, 4.6vw, 22px)/1.7 var(--gg-font-heading); color: var(--gg-heading); margin: var(--gg-space-4) 0 var(--gg-space-5) }
 .formel sup { font-size: .65em }
 math { font-family: inherit }
+/* das Wurzelzeichen braucht die Mathe-Schrift, sonst verschwindet es */
+msqrt { font-family: math }
+msqrt > * { font-family: var(--gg-font-heading) }
 mfrac { padding: 0 .1em }
 .nw { white-space: nowrap }
 .formel { line-height: 2.4 !important }
@@ -53,6 +60,10 @@ mfrac { padding: 0 .1em }
 <div class="gg-page">
 <aside class="gg-sidebar">
   <span class="brand">Riemann-Vermutung</span>
+  <nav class="gg-lang" aria-label="Sprache"><div class="gg-lang-row">
+    <a href="index.html" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+    <a href="en/index.html" lang="en" hreflang="en" data-hint="This page is also available in English" data-close="Close">English</a>
+  </div></nav>
   <nav aria-label="Abschnitte">
     <a class="gg-nav-item" href="#start">Start</a>
     <a class="gg-nav-item" href="#reell">1. Die Summe</a>
@@ -207,15 +218,24 @@ mfrac { padding: 0 .1em }
   <p>Riemann ging noch viel weiter. Zeta verrät nicht nur, dass es unendlich viele Primzahlen gibt, sondern auch, wo sie liegen. Dafür zeichnen wir einen Graphen. Nach rechts gehen die Zahlen, und die Höhe über jeder Zahl sagt, wie viele Primzahlen es bis dorthin gibt. Über der 10 ist die Höhe also 4, denn bis 10 gibt es die vier Primzahlen 2, 3, 5 und 7. Über der 50 ist sie 15.</p>
   <p>So entsteht eine Treppe: Bei jeder Primzahl geht es eine Stufe nach oben, dazwischen bleibt es flach. Die Stufen kommen unregelmäßig, ein einfaches Muster ist nicht zu sehen.</p>
   <p>Riemann hat einen Weg gefunden, diese Treppe Schritt für Schritt nachzubauen.</p>
-  <p><strong>Schritt 1: eine glatte Kurve.</strong> Für den Anfang nehmen wir eine Kurve, die ungefähr so ansteigt wie die Treppe, aber keine Stufen hat. Sie läuft mitten durch die Treppe hindurch. Über der 20 hat sie zum Beispiel die Höhe 7,45. Richtig wäre 8.</p>
-  <p><strong>Schritt 2: Wellen als Korrektur.</strong> Zu jeder Nullstelle der Zeta-Funktion auf der grünen Linie gehört eine Welle. Wo die Welle über null liegt, war die Kurve zu niedrig und wird angehoben. Wo sie unter null liegt, wird die Kurve abgesenkt. So sehen die ersten drei Wellen aus:</p>
+  <p><strong>Schritt 1: die Grundkurve.</strong> Für den Anfang nehmen wir eine glatte Kurve, die ungefähr so ansteigt wie die Treppe, aber keine Stufen hat. Wir nennen sie die Grundkurve. Sie läuft mitten durch die Treppe hindurch. Über der 20 hat sie zum Beispiel die Höhe 7,45. Richtig wäre 8.</p>
+  <p><strong>Schritt 2: Wellen als Korrektur.</strong> Zu jeder Nullstelle der Zeta-Funktion auf der grünen Linie gehört eine Welle. Wo die Welle über null liegt, war die Grundkurve zu niedrig und wird angehoben. Wo sie unter null liegt, wird die Grundkurve abgesenkt. So sehen die ersten drei Wellen aus:</p>
   <div class="plot" id="fig-wellen"></div>
-  <p><strong>Schritt 3: alles zusammenzählen.</strong> An jeder Stelle addieren wir zur Höhe der glatten Kurve die Höhen der Wellen. Über der 20 wird mit den ersten 10 Wellen aus 7,45 schon 8,13. Mit 40 Wellen sind es 8,00. Weil wir das an jeder Stelle machen, bekommt die ganze Kurve nach und nach Stufen und schmiegt sich an die Treppe an:</p>
+  <p><strong>Schritt 3: alles zusammenzählen.</strong> An jeder Stelle addieren wir zur Höhe der Grundkurve die Höhen der Wellen. Über der 20 wird mit den ersten 10 Wellen aus 7,45 schon 8,13. Mit 40 Wellen sind es 8,00. Weil wir das an jeder Stelle machen, bekommt die Grundkurve nach und nach Stufen und schmiegt sich an die Treppe an:</p>
   <div class="plot" id="fig-treppe"></div>
   <p>Mit allen unendlich vielen Nullstellen trifft man die Treppe genau. Die Nullstellen wissen also, wo die Primzahlen liegen.</p>
   <p><strong>Für alle, die es genau wissen wollen:</strong> Gehört die Nullstelle zum Imaginärteil t, dann sieht ihre Welle an der Stelle x ungefähr so aus:</p>
   <div class="formel">Welle(x) ≈ − <math displaystyle="true"><mfrac><mrow><mn>2</mn><mo>·</mo><msqrt><mi>x</mi></msqrt></mrow><mrow><mi>t</mi><mo>·</mo><mi>ln</mi><mspace width="0.25em"/><mi>x</mi></mrow></mfrac></math> · <span class="nw">sin(t · ln x)</span></div>
   <p>Der Sinus macht das Auf und Ab. Je größer t ist, desto schneller schwingt die Welle und desto niedriger ist sie. Der natürliche Logarithmus ln x wächst immer langsamer, deshalb werden die Wellen nach rechts hin breiter. Die Wurzel aus x kommt vom Realteil ½, denn √x ist dasselbe wie x<sup>½</sup>. Bei kleinen x kommen noch Korrekturen dazu. In den Bildern sind sie eingerechnet.</p>
+  <p>Alles zusammen ist also die Grundkurve plus eine Welle nach der anderen:</p>
+  <div class="formel"><span class="nw">Treppe(x) ≈ Grundkurve(x)</span> <span class="nw">+ Welle<sub>1</sub>(x)</span> <span class="nw">+ Welle<sub>2</sub>(x)</span> <span class="nw">+ Welle<sub>3</sub>(x)</span> <span class="nw">+ …</span></div>
+  <p>Setzt man für jede Welle ihre Formel ein, steht die ganze Summe da:</p>
+  <div class="formel"><span class="nw">Treppe(x) ≈ Grundkurve(x)</span> <span class="nw">− <math displaystyle="true"><mfrac><mrow><mn>2</mn><mo>·</mo><msqrt><mi>x</mi></msqrt></mrow><mrow><mi>ln</mi><mspace width="0.25em"/><mi>x</mi></mrow></mfrac></math> ·</span> <span class="nw">( <math displaystyle="true"><mfrac><mrow><mi>sin</mi><mo>(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>·</mo><mi>ln</mi><mspace width="0.25em"/><mi>x</mi><mo>)</mo></mrow><msub><mi>t</mi><mn>1</mn></msub></mfrac></math></span> <span class="nw">+ <math displaystyle="true"><mfrac><mrow><mi>sin</mi><mo>(</mo><msub><mi>t</mi><mn>2</mn></msub><mo>·</mo><mi>ln</mi><mspace width="0.25em"/><mi>x</mi><mo>)</mo></mrow><msub><mi>t</mi><mn>2</mn></msub></mfrac></math></span> <span class="nw">+ <math displaystyle="true"><mfrac><mrow><mi>sin</mi><mo>(</mo><msub><mi>t</mi><mn>3</mn></msub><mo>·</mo><mi>ln</mi><mspace width="0.25em"/><mi>x</mi><mo>)</mo></mrow><msub><mi>t</mi><mn>3</mn></msub></mfrac></math></span> <span class="nw">+ … )</span></div>
+  <p>Treppe(x) ist die Höhe der Treppe, also die Zahl der Primzahlen bis x. Grundkurve(x) ist die Höhe der Grundkurve aus Schritt 1. Die t mit den kleinen Nummern sind die Imaginärteile der Nullstellen auf der grünen Linie, von klein nach groß: t<sub>1</sub> ≈ 14,13, t<sub>2</sub> ≈ 21,02, t<sub>3</sub> ≈ 25,01 und so weiter, ohne Ende. Wie oben fehlen die Korrekturen, die bei kleinen x noch dazukommen, deshalb steht ≈ da.</p>
+  <p><strong>Und die Grundkurve?</strong> Auch sie hat eine Formel. Sie stammt von Riemann, und darin stecken wieder die Werte von ζ aus Kapitel 1:</p>
+  <div class="formel"><span class="nw">Grundkurve(x) = 1</span> <span class="nw">+ <math displaystyle="true"><mfrac><mrow><mi>ln</mi><mspace width="0.25em"/><mi>x</mi></mrow><mrow><mn>1</mn><mo>·</mo><mn>1</mn><mo>!</mo><mo>·</mo><mi>ζ</mi><mo>(</mo><mn>2</mn><mo>)</mo></mrow></mfrac></math></span> <span class="nw">+ <math displaystyle="true"><mfrac><mrow><msup><mrow><mo>(</mo><mi>ln</mi><mspace width="0.25em"/><mi>x</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo>·</mo><mn>2</mn><mo>!</mo><mo>·</mo><mi>ζ</mi><mo>(</mo><mn>3</mn><mo>)</mo></mrow></mfrac></math></span> <span class="nw">+ <math displaystyle="true"><mfrac><mrow><msup><mrow><mo>(</mo><mi>ln</mi><mspace width="0.25em"/><mi>x</mi><mo>)</mo></mrow><mn>3</mn></msup></mrow><mrow><mn>3</mn><mo>·</mo><mn>3</mn><mo>!</mo><mo>·</mo><mi>ζ</mi><mo>(</mo><mn>4</mn><mo>)</mo></mrow></mfrac></math></span> <span class="nw">+ …</span><br>
+  <span class="nw">− <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>ln</mi><mspace width="0.25em"/><mi>x</mi></mrow></mfrac></math></span> <span class="nw">+ <math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>π</mi></mrow></mfrac></math> · arctan</span> <span class="nw">( <math displaystyle="true"><mfrac><mrow><mi>π</mi></mrow><mrow><mi>ln</mi><mspace width="0.25em"/><mi>x</mi></mrow></mfrac></math> )</span></div>
+  <p>Auch diese Summe hört nie auf. Das Ausrufezeichen heißt: alle Zahlen bis dahin malnehmen, zum Beispiel 3! = 1 · 2 · 3 = 6. Die beiden letzten Teile sind eine Korrektur, die nur bei kleinen x ins Gewicht fällt. Sie kommt von den Nullstellen −2, −4, −6 und so weiter aus Kapitel 7. arctan ist der Arkustangens, auf dem Taschenrechner oft tan<sup>−1</sup>, gerechnet im Bogenmaß.</p>
   <h3>Und die Vermutung?</h3>
   <p>Wie hoch werden die Wellen weit draußen, bei sehr großen Zahlen? Das hängt vom Realteil der Nullstelle ab, denn er ist die Hochzahl von x. Beim Realteil ½ wächst die Welle wie x<sup>½</sup>, also wie √x.</p>
   <p>Zum Vergleich erfinden wir eine Nullstelle, die neben der Linie liegt, mit Realteil 0,8. Ihre Welle würde wie x<sup>0,8</sup> wachsen. Die Tabelle vergleicht nur diesen Teil der Formel, denn der Rest wächst bei beiden gleich:</p>
@@ -227,8 +247,8 @@ mfrac { padding: 0 .1em }
       <tr><td>1 Billion</td><td>1 Million</td><td>4 Milliarden</td></tr>
     </tbody>
   </table>
-  <p>Bei einer Billion wäre die erfundene Welle also rund 4000-mal so stark wie die anderen. Sie würde die Treppe weit von der glatten Kurve wegziehen. Es gäbe dann Gegenden mit auffällig vielen Primzahlen und andere mit auffällig wenigen.</p>
-  <p>Die Riemann-Vermutung sagt: So einen Ausreißer gibt es nicht. Alle Wellen wachsen nur wie √x. Die Treppe bleibt also so nah an der glatten Kurve, wie es überhaupt möglich ist, und die Primzahlen sind so gleichmäßig verteilt wie möglich.</p>
+  <p>Bei einer Billion wäre die erfundene Welle also rund 4000-mal so stark wie die anderen. Sie würde die Treppe weit von der Grundkurve wegziehen. Es gäbe dann Gegenden mit auffällig vielen Primzahlen und andere mit auffällig wenigen.</p>
+  <p>Die Riemann-Vermutung sagt: So einen Ausreißer gibt es nicht. Alle Wellen wachsen nur wie √x. Die Treppe bleibt also so nah an der Grundkurve, wie es überhaupt möglich ist, und die Primzahlen sind so gleichmäßig verteilt wie möglich.</p>
   <h3>Warum sind Primzahlen so interessant?</h3>
   <p>Primzahlen sind die Bausteine aller Zahlen, so wie Atome die Bausteine der Stoffe sind. Sie sind ganz einfach zu erklären, und trotzdem geben sie seit über 2000 Jahren Rätsel auf. Und sie stecken in unserem Alltag: Zwei große Primzahlen malzunehmen, ist für einen Computer leicht. Aus dem Ergebnis die beiden Primzahlen wiederzufinden, ist bei sehr großen Zahlen praktisch unmöglich. Darauf beruhen wichtige Verfahren, die Nachrichten und Daten im Internet schützen.</p>
 </section>

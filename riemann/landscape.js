@@ -4,6 +4,9 @@
    Ein einziger WebGL-Renderer zeichnet alle Instanzen; das Bild wird in die jeweilige 2D-Leinwand kopiert. */
 (function () {
   "use strict";
+  // Sprache der Seite: <html lang>. T(deutsch, englisch) wählt den passenden Text.
+  const EN = document.documentElement.lang === "en";
+  const T = (de, en) => (EN ? en : de);
 
   // D beschreibt den gezeigten Ausschnitt der Ebene
   function build(D) {
@@ -13,8 +16,8 @@
   const CAP = D.cap;                                // größte dargestellte Höhe vor SY
   const EPS = 0.08;                             // Radius, in dem der Pol gekappt wird
   const GAP = 0.001;                            // Abstand der beiden Randspalten von sigma = 1
-  const PARTS = [["re", "Realteil"], ["im", "Imaginärteil"], ["abs", "Betrag"]];
-  const MODES = [["series", "Nur die Summe"], ["full", "Mit Fortsetzung"]];
+  const PARTS = [["re", T("Realteil", "Real part")], ["im", T("Imaginärteil", "Imaginary part")], ["abs", T("Betrag", "Absolute value")]];
+  const MODES = [["series", T("Nur die Summe", "Only the sum")], ["full", T("Mit Fortsetzung", "With the continuation")]];
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
 
   const wx = (s) => (s - 1) * SX;
@@ -405,7 +408,7 @@
     addStyle();
     const root = el("div", "ls-root", container);
     if (!available()) {
-      el("p", "ls-missing", root, "Hier stünde das Zeta-Gebirge in 3D. Dein Browser kann es gerade nicht zeichnen.");
+      el("p", "ls-missing", root, T("Hier stünde das Zeta-Gebirge in 3D. Dein Browser kann es gerade nicht zeichnen.", "This is where the 3D zeta landscape would be. Your browser can’t draw it right now."));
       return null;
     }
 
@@ -431,8 +434,8 @@
           buttons.push(() => b.setAttribute("aria-pressed", String(get() === id)));
         }
       };
-      if (opts.toggleMode) group("Welches Gebirge?", MODES, () => mode, (m) => (mode = m));
-      if (opts.toggleParts) group("Was zeigt die Höhe?", PARTS, () => part, (p) => (part = p));
+      if (opts.toggleMode) group(T("Welches Gebirge?", "Which landscape?"), MODES, () => mode, (m) => (mode = m));
+      if (opts.toggleParts) group(T("Was zeigt die Höhe?", "What does the height show?"), PARTS, () => part, (p) => (part = p));
     }
     const state = opts.toggleMode || opts.toggleParts ? el("p", "ls-state", root) : null;
     if (state) state.setAttribute("aria-live", "polite");
@@ -450,22 +453,22 @@
       el("span", "", k, text);
       return k;
     };
-    key("", D.wide ? "Die reelle Achse. Links von 0 liegen darauf die Nullstellen −2, −4, −6 und so weiter." : long ? "Die Kurve aus Kapitel 1. Hier ist s eine reelle Zahl größer als 1." : "Kurve aus Kapitel 1 (s reell, größer als 1)");
-    const keyCrit = key("ls-key--accent", D.wide ? "Die kritische Linie. Hier hat s den Realteil ½." : long ? "Die kritische Linie. Hier hat s den Realteil ½. Sie spielt im nächsten Kapitel die Hauptrolle." : "kritische Linie, Realteil ½");
-    const keyZero = key("ls-key--accent ls-key--dot", long ? "Nullstellen. Hier berührt das Gebirge den Boden, denn ζ(s) ist null." : "Nullstellen");
+    key("", D.wide ? T("Die reelle Achse. Links von 0 liegen darauf die Nullstellen −2, −4, −6 und so weiter.", "The real axis. Left of 0 it carries the zeros −2, −4, −6 and so on.") : long ? T("Die Kurve aus Kapitel 1. Hier ist s eine reelle Zahl größer als 1.", "The curve from chapter 1. Here s is a real number greater than 1.") : T("Kurve aus Kapitel 1 (s reell, größer als 1)", "Curve from chapter 1 (s real, greater than 1)"));
+    const keyCrit = key("ls-key--accent", D.wide ? T("Die kritische Linie. Hier hat s den Realteil ½.", "The critical line. Here s has real part ½.") : long ? T("Die kritische Linie. Hier hat s den Realteil ½. Sie spielt im nächsten Kapitel die Hauptrolle.", "The critical line. Here s has real part ½. It plays the lead in the next chapter.") : T("kritische Linie, Realteil ½", "critical line, real part ½"));
+    const keyZero = key("ls-key--accent ls-key--dot", long ? T("Nullstellen. Hier berührt das Gebirge den Boden, denn ζ(s) ist null.", "Zeros. Here the landscape touches the ground, because ζ(s) is zero.") : T("Nullstellen", "Zeros"));
     if (opts.bruno && !motionQuery.matches) {
-      const b = el("button", "gg-btn gg-btn--small ls-btn", foot, "Bruno anhalten");
+      const b = el("button", "gg-btn gg-btn--small ls-btn", foot, T("Bruno anhalten", "Pause Bruno"));
       b.type = "button";
       b.addEventListener("click", () => {
         paused = !paused;
-        b.textContent = paused ? "Bruno weitergehen lassen" : "Bruno anhalten";
+        b.textContent = paused ? T("Bruno weitergehen lassen", "Let Bruno walk on") : T("Bruno anhalten", "Pause Bruno");
         lastTime = 0;
         redraw();
       });
     }
     el("span", "ls-note", foot, long
-      ? "Hohe Stellen sind flacher gezeichnet, als sie wirklich sind. Bei s = 1 wäre die Spitze unendlich hoch, deshalb ist sie abgeschnitten. Zum Drehen ziehst du das Gebirge mit der Maus oder nimmst die Pfeiltasten."
-      : "Hohe Stellen sind flacher gezeichnet, die Spitze bei s = 1 ist abgeschnitten. Drehen: ziehen oder Pfeiltasten.");
+      ? T("Hohe Stellen sind flacher gezeichnet, als sie wirklich sind. Bei s = 1 wäre die Spitze unendlich hoch, deshalb ist sie abgeschnitten. Zum Drehen ziehst du das Gebirge mit der Maus oder nimmst die Pfeiltasten.", "High places are drawn flatter than they really are. At s = 1 the peak would be infinitely high, so it is cut off. To turn the landscape, drag it with the mouse or use the arrow keys.")
+      : T("Hohe Stellen sind flacher gezeichnet, die Spitze bei s = 1 ist abgeschnitten. Drehen: ziehen oder Pfeiltasten.", "High places are drawn flatter, the peak at s = 1 is cut off. Turn: drag or arrow keys."));
 
     // Szene
     const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, 1, 200);
@@ -523,10 +526,10 @@
     const outS = (d) => edgeS() + Math.sign(edgeS()) * d, outT = (d) => (edgeT() === T0 ? T0 - d : T1 + d);
     for (const s of D.sTicks) label("", String(s).replace("-", "−"), () => [s, outT(1.5)]);
     for (const t of D.tTicks) label("", t ? t + "i" : "0", () => [outS(0.45), t]);
-    label("ls-label--axis", "Realteil", () => [1, outT(W < 520 ? 4.6 : 4)]);
-    label("ls-label--axis", "Imaginärteil", () => [outS(W < 520 ? 2 : 1.15), 15]);
+    label("ls-label--axis", T("Realteil", "Real part"), () => [1, outT(W < 520 ? 4.6 : 4)]);
+    label("ls-label--axis", T("Imaginärteil", "Imaginary part"), () => [outS(W < 520 ? 2 : 1.15), 15]);
     for (const [s, t, str] of D.marks || []) label("ls-label--mark", str, () => [s, t]);
-    const gapLabel = label("ls-label--gap", "Hier liefert die Summe keinen Wert", () => [W < 520 ? -0.9 : -1, 9]);
+    const gapLabel = label("ls-label--gap", T("Hier liefert die Summe keinen Wert", "The sum gives no value here"), () => [W < 520 ? -0.9 : -1, 9]);
 
     // Kamera
     let W = 0, H = 0, az = 0.9, elev = 0.6, touched = false;
@@ -671,21 +674,21 @@
 
     function describe() {
       buttons.forEach((f) => f());
-      const what = part === "abs" ? "der Betrag" : part === "im" ? "der Imaginärteil" : "der Realteil";
+      const what = part === "abs" ? T("der Betrag", "the absolute value") : part === "im" ? T("der Imaginärteil", "the imaginary part") : T("der Realteil", "the real part");
       canvas.setAttribute("aria-label",
-        `Drehbares 3D-Gebirge über der komplexen Ebene. Die Höhe ist ${what} der Zeta-Funktion. ` +
+        T(`Drehbares 3D-Gebirge über der komplexen Ebene. Die Höhe ist ${what} der Zeta-Funktion. `, `Rotatable 3D landscape over the complex plane. The height is ${what} of the zeta function. `) +
         (mode === "series"
-          ? "Nur rechts von Realteil 1 gibt es eine Fläche. Links davon liefert die Summe keinen Wert, dort ist leerer Boden."
-          : "Die Fläche reicht auch links von Realteil 1 weiter. Bei s = 1 steht der Pol.") +
-        (part === "abs" && mode === "full" ? (D.wide ? " Nullstellen, an denen sie den Boden berührt: −2, −4 und −6 auf der reellen Achse sowie 14,1, 21,0 und 25,0 auf der kritischen Linie." : " Auf der kritischen Linie berührt sie bei 14,1, 21,0, 25,0 und 30,4 den Boden: das sind Nullstellen.") : "") +
-        " Pfeiltasten drehen die Ansicht.");
+          ? T("Nur rechts von Realteil 1 gibt es eine Fläche. Links davon liefert die Summe keinen Wert, dort ist leerer Boden.", "There is a surface only to the right of real part 1. To the left the sum gives no value, and the ground there is empty.")
+          : T("Die Fläche reicht auch links von Realteil 1 weiter. Bei s = 1 steht der Pol.", "The surface also continues to the left of real part 1. The pole stands at s = 1.")) +
+        (part === "abs" && mode === "full" ? (D.wide ? T(" Nullstellen, an denen sie den Boden berührt: −2, −4 und −6 auf der reellen Achse sowie 14,1, 21,0 und 25,0 auf der kritischen Linie.", " Zeros where it touches the ground: −2, −4 and −6 on the real axis and 14.1, 21.0 and 25.0 on the critical line.") : T(" Auf der kritischen Linie berührt sie bei 14,1, 21,0, 25,0 und 30,4 den Boden: das sind Nullstellen.", " On the critical line it touches the ground at 14.1, 21.0, 25.0 and 30.4: these are zeros.")) : "") +
+        T(" Pfeiltasten drehen die Ansicht.", " Arrow keys turn the view."));
       if (state) state.textContent =
         (mode === "series"
-          ? "Du siehst nur den Teil, in dem die Summe einen Wert hat. "
-          : "Du siehst das ganze Gebirge: rechts die Summe, links davon das Stück, das erst durch die Fortsetzung dazukommt. ") +
+          ? T("Du siehst nur den Teil, in dem die Summe einen Wert hat. ", "You see only the part where the sum has a value. ")
+          : T("Du siehst das ganze Gebirge: rechts die Summe, links davon das Stück, das erst durch die Fortsetzung dazukommt. ", "You see the whole landscape: the sum on the right, and to its left the piece that only the continuation adds. ")) +
         (part === "abs"
-          ? "Die Höhe ist der Betrag von ζ(s), also die Länge des Pfeils von 0 zu ζ(s). Er ist nie negativ."
-          : `Die Höhe ist ${what} von ζ(s).`);
+          ? T("Die Höhe ist der Betrag von ζ(s), also die Länge des Pfeils von 0 zu ζ(s). Er ist nie negativ.", "The height is the absolute value of ζ(s), which is the length of the arrow from 0 to ζ(s). It is never negative.")
+          : T(`Die Höhe ist ${what} von ζ(s).`, `The height is ${what} of ζ(s).`));
       keyCrit.hidden = mode === "series";
       keyZero.hidden = !(part === "abs" && mode === "full");
     }
